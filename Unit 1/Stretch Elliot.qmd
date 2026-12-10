@@ -48,12 +48,7 @@ df = pl.read_csv("https://posit.byui.edu/content/0d43d66f-d3b7-4c43-8c36-52e3ed6
 
 __Reproduce the chart Elliot using the data from the names_year.csv file. If, after a couple of hours, you can get the chart close, but not exactly the same that is okay. You will learn more to the degree you push yourself.__
 
-Here is the chart that I created with the data as close to the original example as I could reasonably manage.
-
-_AI use reflection_
-**Link** to the original chat:
-**The Process** How exactly did you use the tool?
-**The Impact**  How did using AI impact your learning?
+This chart shows the total number of babies named Elliot in the united states each year. The chart also includes reference lines for the years 1982, 1985, and 2002 which make the thatrical releases of the movie E.T. From this chart, we can see that the theatrical releases of the movie E.T. seem to correlate with the popularity of the name Elliot increasing with each release seing an increase in the number of babies named Elliot in the years following.
 
 ```{python}
 # ANSWER

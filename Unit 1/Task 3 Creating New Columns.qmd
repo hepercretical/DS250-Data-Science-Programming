@@ -50,10 +50,7 @@ __Make a new column that represents the total number of babies with your name fo
 
 The resulting chart shows the usage of the name "Talmage" in the states of Georgia, Oklahoma, and Idaho from 1913 to 2024. Interistingly, there appears to only be 4 spike of usage in 4 individual years of use of the name across the 3 states with a maximum usage in one year between the 3 being 6 in total.
 
-_AI use reflection_
-**Link** to the original chat:
-**The Process** How exactly did you use the tool?
-**The Impact**  How did using AI impact your learning?
+One thing that is interesting is that there seems to be no data for the year 2003, which is the year that I was born in Georgia. So the data is likely incomplete for that year or simply inconsistant in reporting.
 
 ```{python}
 # Q1
@@ -71,6 +68,15 @@ df = df.filter(pl.col("name") == "Talmage").select(pl.col("name", "year", "GA", 
         aes(x="year",
             y="states_total")) + 
         geom_line() + 
+        geom_vline(xintercept=2003, color="#A33A2B", linetype="dashed") +
+        geom_text(
+          aes(x="year", y="height", label="label"),
+          data={"year": [2003], "height": [df["states_total"].max() * 0.9],
+                "label": ["My Birth Year"]},
+          color="#A33A2B",
+          hjust=1,
+          nudge_x=-2
+        ) +
         scale_x_continuous(format="d") + 
         labs(
           title="'Talmage' Usage Over Time",
@@ -87,11 +93,6 @@ df = df.filter(pl.col("name") == "Talmage").select(pl.col("name", "year", "GA", 
 1. __Let's look at a name that is special for members of the church: Brigham. For each year, calculate what proportion of babies named Brigham were born in Idaho and Utah? Make a graph displaying the proportion over time.__  
 
 This graph shows the % of the the usage of the name "Brigham" as a baby name across the United States by year that comes from just the states of Utah and Idaho. According to this graph, from 1971 until 1987 as well as from 1993 until 1996, 100% of the babies named Brigham were born in either Utah or Idaho. After 1996, it appears that other states begin to see babies named Brigham as the % of usage by Utah and Idaho dips and stays between 87% and 38%. It can be assumed that the data from 1992 is likely an outlier of 0% which is not only surrounded on each side by data of 100% usage, but also never reaches anywhere near that low ever again. Likely it is from a year that both Utah and Idaho neglected to record any usage of the name that year and another state did record at least 1 which would result in the 0%. It is already evident that, for the name Brigham, there is not data for every year.
-
-_AI use reflection_
-**Link** to the original chat:
-**The Process** How exactly did you use the tool?
-**The Impact**  How did using AI impact your learning?
 
 ```{python}
 # Q2
@@ -126,12 +127,7 @@ ggplot(df, aes(x="year", y="UT_ID_Percentage")) +
 
 1. __Consider doing some data validation. For the name David, calculate a sum of all 50 states and District of Columbia for each year. Now compare that total to the value in the 'Total' column. In which years, if any, do they not agree?__
 
-The data agrees in all of the years. This is beacuse, when all of the individual state totals are summed and then you filter the data where the sum that was calculated does not equal the total from the data, the chart returns empty. This means that the data is consistent across all years that have data.
-
-_AI use reflection_
-**Link** to the original chat:
-**The Process** How exactly did you use the tool?
-**The Impact**  How did using AI impact your learning?
+The data agrees in all of the years. This validation was done by adding together the sum of all 50 states and the District of Columbia for each year and then comparing that sum to the total for that year according to the data. The total matched the sum of all rows in every case. This means that the data is consistent across all years that have data.
 
 ```{python}
 # Q3
@@ -196,28 +192,4 @@ df = (df.filter(pl.col("name") == "David")
                                     pl.col("WV") + 
                                     pl.col("WY"))
           .filter(pl.col("Total") != pl.col("total_check")))
-
-df
-
-# This code plots the total and the total check over eachother to tho where they are not equal. However, I realized this is not needed since we can filter all times that the total and the check are not equal.
-
-# (
-# ggplot(df, aes(x="year")) +
-#       geom_line(aes(y="total_check"), color="Red") +
-#        geom_point(aes(y="total_check"), color="Red") +
-#        geom_line(aes(y="Total"), color="Black") +
-#        geom_point(aes(y="Total"), color="Black") +
-#        scale_x_continuous(format="d") +
-#        scale_color_manual(
-#           name="Legend",
-#           values={
-#             "Total": "black",
-#             "Verify Total": "red"
-#           }
-#        ) +
-#        labs(title="Total usage of David",
-#             subtitle="Validating data for David usage across the United States",
-#             x="Year",
-#             y="Total Usage")
-# )
 ```

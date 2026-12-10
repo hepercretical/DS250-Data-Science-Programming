@@ -2261,7 +2261,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-3" id="toc-question-3">QUESTION 3</a></li>
   </ul>
 </nav>
-<div id="74c37598" class="cell" data-execution_count="1">
+<div id="dacad0a1" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2271,7 +2271,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="1f811e21" class="cell" data-execution_count="2">
+<div id="0f56ec99" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html</span></span>
@@ -2285,8 +2285,8 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <!-- Make sure at least one of your charts includes reference marks!! -->
 <p><strong>Make a new column that represents the total number of babies with your name for only those states in which you have lived. (If you have only ever lived in one state, pick at least one other state so you get practice summing across columns). Make a graph displaying that total for your name over time.</strong></p>
 <p>The resulting chart shows the usage of the name “Talmage” in the states of Georgia, Oklahoma, and Idaho from 1913 to 2024. Interistingly, there appears to only be 4 spike of usage in 4 individual years of use of the name across the 3 states with a maximum usage in one year between the 3 being 6 in total.</p>
-<p><em>AI use reflection</em> <strong>Link</strong> to the original chat: <strong>The Process</strong> How exactly did you use the tool? <strong>The Impact</strong> How did using AI impact your learning?</p>
-<div id="51304e56" class="cell" data-execution_count="3">
+<p>One thing that is interesting is that there seems to be no data for the year 2003, which is the year that I was born in Georgia. So the data is likely incomplete for that year or simply inconsistant in reporting.</p>
+<div id="f6d6d7b3" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Q1</span></span>
@@ -2304,18 +2304,27 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        aes(x<span class="op">=</span><span class="st">&quot;year&quot;</span>,</span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>            y<span class="op">=</span><span class="st">&quot;states_total&quot;</span>)) <span class="op">+</span> </span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        geom_line() <span class="op">+</span> </span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        scale_x_continuous(<span class="bu">format</span><span class="op">=</span><span class="st">&quot;d&quot;</span>) <span class="op">+</span> </span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        labs(</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>          title<span class="op">=</span><span class="st">&quot;&#39;Talmage&#39; Usage Over Time&quot;</span>,</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>          subtitle<span class="op">=</span><span class="st">&quot;In the States of Georgia, Oklahoma, and Idaho&quot;</span>,</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>          x<span class="op">=</span><span class="st">&quot;year&quot;</span>,</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>          y<span class="op">=</span><span class="st">&quot;Total Usage&quot;</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        geom_vline(xintercept<span class="op">=</span><span class="dv">2003</span>, color<span class="op">=</span><span class="st">&quot;#A33A2B&quot;</span>, linetype<span class="op">=</span><span class="st">&quot;dashed&quot;</span>) <span class="op">+</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        geom_text(</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>          aes(x<span class="op">=</span><span class="st">&quot;year&quot;</span>, y<span class="op">=</span><span class="st">&quot;height&quot;</span>, label<span class="op">=</span><span class="st">&quot;label&quot;</span>),</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>          data<span class="op">=</span>{<span class="st">&quot;year&quot;</span>: [<span class="dv">2003</span>], <span class="st">&quot;height&quot;</span>: [df[<span class="st">&quot;states_total&quot;</span>].<span class="bu">max</span>() <span class="op">*</span> <span class="fl">0.9</span>],</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;label&quot;</span>: [<span class="st">&quot;My Birth Year&quot;</span>]},</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>          color<span class="op">=</span><span class="st">&quot;#A33A2B&quot;</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>          hjust<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>          nudge_x<span class="op">=-</span><span class="dv">2</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        ) <span class="op">+</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        scale_x_continuous(<span class="bu">format</span><span class="op">=</span><span class="st">&quot;d&quot;</span>) <span class="op">+</span> </span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        labs(</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>          title<span class="op">=</span><span class="st">&quot;&#39;Talmage&#39; Usage Over Time&quot;</span>,</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>          subtitle<span class="op">=</span><span class="st">&quot;In the States of Georgia, Oklahoma, and Idaho&quot;</span>,</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>          x<span class="op">=</span><span class="st">&quot;year&quot;</span>,</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>          y<span class="op">=</span><span class="st">&quot;Total Usage&quot;</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 
-        <div id="g8QiEy"></div>
+        <div id="AGhbCb"></div>
         <script type="text/javascript" data-lets-plot-script="library">
             if(!window.letsPlotCallQueue) {
                 window.letsPlotCallQueue = [];
@@ -2339,16 +2348,16 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
                     var div = document.createElement("div");
                     div.style.color = 'darkred';
                     div.textContent = 'Error loading Lets-Plot JS';
-                    document.getElementById("g8QiEy").appendChild(div);
+                    document.getElementById("AGhbCb").appendChild(div);
                 };
-                var e = document.getElementById("g8QiEy");
+                var e = document.getElementById("AGhbCb");
                 e.appendChild(script);
             })()
         </script>
         
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-   <div id="zjOcFJ"></div>
+   <div id="YqoJZs"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2373,7 +2382,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("zjOcFJ");
+   const containerDiv = document.getElementById("YqoJZs");
    let fig = null;
    
    function renderPlot() {
@@ -2433,6 +2442,44 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 },
 "data":{
 }
+},{
+"geom":"vline",
+"mapping":{
+},
+"data_meta":{
+},
+"xintercept":2003.0,
+"color":"#A33A2B",
+"linetype":"dashed",
+"data":{
+}
+},{
+"geom":"text",
+"data":{
+"year":[2003.0],
+"height":[5.4],
+"label":["My Birth Year"]
+},
+"mapping":{
+"x":"year",
+"y":"height",
+"label":"label"
+},
+"data_meta":{
+"series_annotations":[{
+"type":"int",
+"column":"year"
+},{
+"type":"float",
+"column":"height"
+},{
+"type":"str",
+"column":"label"
+}]
+},
+"nudge_x":-2.0,
+"color":"#A33A2B",
+"hjust":1.0
 }],
 "metainfo_list":[],
 "spec_id":"1"
@@ -2487,8 +2534,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <li><strong>Let’s look at a name that is special for members of the church: Brigham. For each year, calculate what proportion of babies named Brigham were born in Idaho and Utah? Make a graph displaying the proportion over time.</strong></li>
 </ol>
 <p>This graph shows the % of the the usage of the name “Brigham” as a baby name across the United States by year that comes from just the states of Utah and Idaho. According to this graph, from 1971 until 1987 as well as from 1993 until 1996, 100% of the babies named Brigham were born in either Utah or Idaho. After 1996, it appears that other states begin to see babies named Brigham as the % of usage by Utah and Idaho dips and stays between 87% and 38%. It can be assumed that the data from 1992 is likely an outlier of 0% which is not only surrounded on each side by data of 100% usage, but also never reaches anywhere near that low ever again. Likely it is from a year that both Utah and Idaho neglected to record any usage of the name that year and another state did record at least 1 which would result in the 0%. It is already evident that, for the name Brigham, there is not data for every year.</p>
-<p><em>AI use reflection</em> <strong>Link</strong> to the original chat: <strong>The Process</strong> How exactly did you use the tool? <strong>The Impact</strong> How did using AI impact your learning?</p>
-<div id="5dc003cf" class="cell" data-execution_count="4">
+<div id="aebe1197" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Q2</span></span>
@@ -2518,7 +2564,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </details>
 <div class="cell-output cell-output-display">
 
-        <div id="Dp1V7T"></div>
+        <div id="dIwaqw"></div>
         <script type="text/javascript" data-lets-plot-script="library">
             if(!window.letsPlotCallQueue) {
                 window.letsPlotCallQueue = [];
@@ -2542,16 +2588,16 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
                     var div = document.createElement("div");
                     div.style.color = 'darkred';
                     div.textContent = 'Error loading Lets-Plot JS';
-                    document.getElementById("Dp1V7T").appendChild(div);
+                    document.getElementById("dIwaqw").appendChild(div);
                 };
-                var e = document.getElementById("Dp1V7T");
+                var e = document.getElementById("dIwaqw");
                 e.appendChild(script);
             })()
         </script>
         
 </div>
 <div class="cell-output cell-output-display" data-execution_count="4">
-   <div id="xMr56J"></div>
+   <div id="Kp2voS"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2576,7 +2622,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("xMr56J");
+   const containerDiv = document.getElementById("Kp2voS");
    let fig = null;
    
    function renderPlot() {
@@ -2701,9 +2747,8 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <ol type="1">
 <li><strong>Consider doing some data validation. For the name David, calculate a sum of all 50 states and District of Columbia for each year. Now compare that total to the value in the ‘Total’ column. In which years, if any, do they not agree?</strong></li>
 </ol>
-<p>The data agrees in all of the years. This is beacuse, when all of the individual state totals are summed and then you filter the data where the sum that was calculated does not equal the total from the data, the chart returns empty. This means that the data is consistent across all years that have data.</p>
-<p><em>AI use reflection</em> <strong>Link</strong> to the original chat: <strong>The Process</strong> How exactly did you use the tool? <strong>The Impact</strong> How did using AI impact your learning?</p>
-<div id="c298bff5" class="cell" data-execution_count="5">
+<p>The data agrees in all of the years. This validation was done by adding together the sum of all 50 states and the District of Columbia for each year and then comparing that sum to the total for that year according to the data. The total matched the sum of all rows in every case. This means that the data is consistent across all years that have data.</p>
+<div id="c3babd85" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Q3</span></span>
@@ -2767,35 +2812,11 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>                                    pl.col(<span class="st">&quot;WI&quot;</span>) <span class="op">+</span> </span>
 <span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>                                    pl.col(<span class="st">&quot;WV&quot;</span>) <span class="op">+</span> </span>
 <span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>                                    pl.col(<span class="st">&quot;WY&quot;</span>))</span>
-<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>          .<span class="bu">filter</span>(pl.col(<span class="st">&quot;Total&quot;</span>) <span class="op">!=</span> pl.col(<span class="st">&quot;total_check&quot;</span>)))</span>
-<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>df</span>
-<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a><span class="co"># This code plots the total and the total check over eachother to tho where they are not equal. However, I realized this is not needed since we can filter all times that the total and the check are not equal.</span></span>
-<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a><span class="co"># (</span></span>
-<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a><span class="co"># ggplot(df, aes(x=&quot;year&quot;)) +</span></span>
-<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a><span class="co">#       geom_line(aes(y=&quot;total_check&quot;), color=&quot;Red&quot;) +</span></span>
-<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a><span class="co">#        geom_point(aes(y=&quot;total_check&quot;), color=&quot;Red&quot;) +</span></span>
-<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a><span class="co">#        geom_line(aes(y=&quot;Total&quot;), color=&quot;Black&quot;) +</span></span>
-<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a><span class="co">#        geom_point(aes(y=&quot;Total&quot;), color=&quot;Black&quot;) +</span></span>
-<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="co">#        scale_x_continuous(format=&quot;d&quot;) +</span></span>
-<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a><span class="co">#        scale_color_manual(</span></span>
-<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="co">#           name=&quot;Legend&quot;,</span></span>
-<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a><span class="co">#           values={</span></span>
-<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a><span class="co">#             &quot;Total&quot;: &quot;black&quot;,</span></span>
-<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a><span class="co">#             &quot;Verify Total&quot;: &quot;red&quot;</span></span>
-<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="co">#           }</span></span>
-<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a><span class="co">#        ) +</span></span>
-<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="co">#        labs(title=&quot;Total usage of David&quot;,</span></span>
-<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="co">#             subtitle=&quot;Validating data for David usage across the United States&quot;,</span></span>
-<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="co">#             x=&quot;Year&quot;,</span></span>
-<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a><span class="co">#             y=&quot;Total Usage&quot;)</span></span>
-<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="co"># )</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>          .<span class="bu">filter</span>(pl.col(<span class="st">&quot;Total&quot;</span>) <span class="op">!=</span> pl.col(<span class="st">&quot;total_check&quot;</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 
-        <div id="AklovB"></div>
+        <div id="IarxZl"></div>
         <script type="text/javascript" data-lets-plot-script="library">
             if(!window.letsPlotCallQueue) {
                 window.letsPlotCallQueue = [];
@@ -2819,144 +2840,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
                     var div = document.createElement("div");
                     div.style.color = 'darkred';
                     div.textContent = 'Error loading Lets-Plot JS';
-                    document.getElementById("AklovB").appendChild(div);
+                    document.getElementById("IarxZl").appendChild(div);
                 };
-                var e = document.getElementById("AklovB");
+                var e = document.getElementById("IarxZl");
                 e.appendChild(script);
             })()
         </script>
         
-</div>
-<div class="cell-output cell-output-display" data-execution_count="5">
-<div><style>
-.dataframe > thead > tr,
-.dataframe > tbody > tr {
-text-align: right;
-white-space: pre-wrap;
-}
-</style>
-<small>shape: (0, 55)</small>
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th">name</th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">AK</th>
-<th data-quarto-table-cell-role="th">AL</th>
-<th data-quarto-table-cell-role="th">AR</th>
-<th data-quarto-table-cell-role="th">AZ</th>
-<th data-quarto-table-cell-role="th">CA</th>
-<th data-quarto-table-cell-role="th">CO</th>
-<th data-quarto-table-cell-role="th">CT</th>
-<th data-quarto-table-cell-role="th">DC</th>
-<th data-quarto-table-cell-role="th">DE</th>
-<th data-quarto-table-cell-role="th">FL</th>
-<th data-quarto-table-cell-role="th">GA</th>
-<th data-quarto-table-cell-role="th">HI</th>
-<th data-quarto-table-cell-role="th">IA</th>
-<th data-quarto-table-cell-role="th">ID</th>
-<th data-quarto-table-cell-role="th">IL</th>
-<th data-quarto-table-cell-role="th">IN</th>
-<th data-quarto-table-cell-role="th">KS</th>
-<th data-quarto-table-cell-role="th">KY</th>
-<th data-quarto-table-cell-role="th">LA</th>
-<th data-quarto-table-cell-role="th">MA</th>
-<th data-quarto-table-cell-role="th">MD</th>
-<th data-quarto-table-cell-role="th">ME</th>
-<th data-quarto-table-cell-role="th">MI</th>
-<th data-quarto-table-cell-role="th">MN</th>
-<th data-quarto-table-cell-role="th">MO</th>
-<th data-quarto-table-cell-role="th">MS</th>
-<th data-quarto-table-cell-role="th">MT</th>
-<th data-quarto-table-cell-role="th">NC</th>
-<th data-quarto-table-cell-role="th">ND</th>
-<th data-quarto-table-cell-role="th">NE</th>
-<th data-quarto-table-cell-role="th">NH</th>
-<th data-quarto-table-cell-role="th">NJ</th>
-<th data-quarto-table-cell-role="th">NM</th>
-<th data-quarto-table-cell-role="th">NV</th>
-<th data-quarto-table-cell-role="th">NY</th>
-<th data-quarto-table-cell-role="th">OH</th>
-<th data-quarto-table-cell-role="th">OK</th>
-<th data-quarto-table-cell-role="th">OR</th>
-<th data-quarto-table-cell-role="th">PA</th>
-<th data-quarto-table-cell-role="th">RI</th>
-<th data-quarto-table-cell-role="th">SC</th>
-<th data-quarto-table-cell-role="th">SD</th>
-<th data-quarto-table-cell-role="th">TN</th>
-<th data-quarto-table-cell-role="th">TX</th>
-<th data-quarto-table-cell-role="th">UT</th>
-<th data-quarto-table-cell-role="th">VA</th>
-<th data-quarto-table-cell-role="th">VT</th>
-<th data-quarto-table-cell-role="th">WA</th>
-<th data-quarto-table-cell-role="th">WI</th>
-<th data-quarto-table-cell-role="th">WV</th>
-<th data-quarto-table-cell-role="th">WY</th>
-<th data-quarto-table-cell-role="th">Total</th>
-<th data-quarto-table-cell-role="th">total_check</th>
-</tr>
-<tr class="even">
-<td>str</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-</tr>
-</thead>
-<tbody>
-</tbody>
-</table>
-</div>
 </div>
 </div>
 </section>
