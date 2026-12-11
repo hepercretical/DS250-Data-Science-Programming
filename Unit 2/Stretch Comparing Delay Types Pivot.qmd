@@ -27,8 +27,6 @@ execute:
 
 ```{python}
 import polars as pl
-import requests #new for reading in JSON
-import io       #new for reading in JSON
 import numpy as np
 from lets_plot import *
 
@@ -37,29 +35,22 @@ LetsPlot.setup_html(isolated_frame=True)
 
 
 ```{python}
-url = "https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json"
-response = requests.get(url)
-df = pl.read_json(io.BytesIO(response.content))
+df = pl.read_json("flights_missing.json")
 ```
 
 ## Stretch Question 1
 
 __Which delay is the worst delay? Keep working with the cleaned dataset you created in the previous task. Compare the proportion of flights delayed due to Carrier, to Security, and to Late Aircraft. Show this comparison in a Chart and a Table. Describe your results.__
 
-According to the proportions of the chart, Delays due to late aircraft are consistantly the highest when it comes to how many delays it is responsible for each year.
+This chart shows the % of all flights that year that were delayed based on one of 3 categories. The highest year for Late Aircraft delays was 2014 with 8.26% of all flights. The highest year for Carrier delays was in also in 2014 with 4.74% of all flights. And finally the highest year for Security delays was in in 2006 with 0.06% of all flights.
 
 ```{python}
 import polars as pl
-import requests #new for reading in JSON
-import io       #new for reading in JSON
 import numpy as np
+from IPython.display import display
 from lets_plot import *
 
 LetsPlot.setup_html(isolated_frame=True)
-
-url = "https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json"
-response = requests.get(url)
-df = pl.read_json(io.BytesIO(response.content))
 
 df_empty_to_null = (df
   .with_columns(pl.when(pl.col(pl.String) == "" )
@@ -93,63 +84,63 @@ df_empty_to_null = (df
   )
 )
 
-df_null_to_missing = (df_empty_to_null
-  .fill_null(pl.lit("missing"))
-  .filter(pl.col("year") != "missing")
+minutes_delayed = pl.col("^minutes_delayed.*$").cast(pl.Float64)
+flight_counts = pl.col("^num_of.*$").cast(pl.Float64)
+df_fixed_data = df_empty_to_null.with_columns(
+  minutes_delayed.fill_null(minutes_delayed.median()),
+  flight_counts.fill_null(flight_counts.mean()),
 )
 
-df_fixed_data = (df_null_to_missing
-  # Every column with "minutes_delayed" gets missing data changed to the median of the entire column.
-  .with_columns(pl.col("num_of_delays_carrier")
-    .str.replace_all("missing", 
-    pl.col("num_of_delays_carrier").cast(pl.Float64, strict=False).drop_nulls().mean()))
-  .with_columns(pl.col("num_of_delays_carrier").cast(pl.Float64, strict=False))
+delay_columns = {
+  "num_of_delays_carrier": "Carrier",
+  "num_of_delays_security": "Security",
+  "num_of_delays_late_aircraft": "Late Aircraft",
+}
 
-  .with_columns(pl.col("num_of_delays_late_aircraft")
-    .str.replace_all("missing", 
-    pl.col("num_of_delays_late_aircraft").cast(pl.Float64, strict=False).drop_nulls().mean()))
-  .with_columns(pl.col("num_of_delays_late_aircraft").cast(pl.Float64, strict=False))
+def delay_proportions(data, group, denominator):
+  return (
+    data.filter(pl.col(group).is_not_null())
+    .group_by(group)
+    .agg(pl.col(denominator, *delay_columns).sum())
+    .select(
+      group,
+      *[
+        (pl.col(column) / pl.col(denominator)).alias(label)
+        for column, label in delay_columns.items()
+      ],
+    )
+    .sort(group)
+  )
 
-  .with_columns(pl.col("num_of_delays_security")
-    .str.replace_all("missing", 
-    pl.col("num_of_delays_security").cast(pl.Float64, strict=False).drop_nulls().mean()))
-  .with_columns(pl.col("num_of_delays_security").cast(pl.Float64, strict=False))
+annual_delays = delay_proportions(df_fixed_data, "year", "num_of_flights_total")
+overall_delays = delay_proportions(
+  df_fixed_data.with_columns(pl.lit("Overall").alias("Year")),
+  "Year",
+  "num_of_flights_total",
+)
+comparison_table = pl.concat([
+  annual_delays.with_columns(pl.col("year").cast(pl.String).alias("year")).rename({"year": "Year"}),
+  overall_delays,
+]).with_columns(
+  pl.format("{}%", (pl.col(list(delay_columns.values())) * 100).round(2))
+)
+with pl.Config(tbl_rows=-1):
+  display(comparison_table)
+
+annual_plot_data = annual_delays.unpivot(
+  index="year", variable_name="category", value_name="proportion"
 )
 
-df_sorted_data = (df_fixed_data
-  .with_columns(pl.col("year").cast(pl.Int64, strict=False).drop_nulls())
-  .group_by("year")
-    .agg(
-      pl.col("num_of_delays_carrier").cast(pl.Float64, strict=False).drop_nulls().sum(),
-      pl.col("num_of_delays_late_aircraft").cast(pl.Float64, strict=False).drop_nulls().sum(),
-      pl.col("num_of_delays_security").cast(pl.Float64, strict=False).drop_nulls().sum())
-)
-
-df_structure = (df_sorted_data
-  .unpivot(index = "year",
-  on=["num_of_delays_carrier", "num_of_delays_late_aircraft", "num_of_delays_security"],
-  variable_name = "category",
-  value_name = "total")
-)
-
-df_structure = df_structure.with_columns(
-    (
-        pl.col("total") /
-        pl.col("total").sum().over("year")
-    ).alias("proportion")
-)
-
-(ggplot(df_structure, aes(x = "year", y = "proportion", fill = "category")) +
+(ggplot(annual_plot_data, aes(x="year", y="proportion", fill="category")) +
   geom_bar(
-    stat = "identity",
-    position = "stack",
+    stat="identity", position="dodge",
+    tooltips=layer_tooltips().title("@category").format("@proportion", ".2%").line("@proportion"),
   ) +
   scale_y_continuous(format=".0%") +
-  scale_x_continuous(format="d") +
+  scale_x_continuous(breaks=annual_delays["year"].to_list(), format="d") +
   theme_minimal() +
-  ggtitle("Comparing Proportions of Delays") +
-  labs(y = "Total",
-  x = "Year")
+  labs(title="Share of All Flights Delayed by Cause and Year",
+       y="Share of all flights", x="Year", fill="Delay cause")
 )
 ```
 
@@ -157,109 +148,29 @@ df_structure = df_structure.with_columns(
 
 __Create another chart that shows the proportion of delays for each reason (Carrier, Security, and Late Aircraft) across all 7 airports. Describe your results.__
 
-Across the 7 airports, late aircraft is still the highest % among the 3 delay reasons with the Chicago O'Hare International Airport having the highest proportion at 67%. The airport with the highest proportion of delays due to carrier is the San Diego International Airport with 45%.
+For each year, I divided the number of flights delayed by each cause by the total number of flights that year. At each airport, Late Aircraft was always the highest proportion of delays. The highest % of delays due to Late Aircraft at SAN which was 40.31%. The highest % of delays due to Carrier was also at SAN which was 32.62%. Security had the highest % of delays at SLC which was 0.42%
 
 ```{python}
 import polars as pl
-import requests #new for reading in JSON
-import io       #new for reading in JSON
 import numpy as np
 from lets_plot import *
 
 LetsPlot.setup_html(isolated_frame=True)
 
-url = "https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json"
-response = requests.get(url)
-df = pl.read_json(io.BytesIO(response.content))
-
-df_empty_to_null = (df
-  .with_columns(pl.when(pl.col(pl.String) == "" )
-    .then(None)
-    .otherwise(pl.col(pl.String))
-    .name.keep()
-  )
-
-  .with_columns(pl.when(pl.col(pl.String) == "n/a")
-    .then(None)
-    .otherwise(pl.col(pl.String))
-    .name.keep()
-  )
-
-  .with_columns(pl.when(pl.col(pl.String) == "1500+")
-    .then(None)
-    .otherwise(pl.col(pl.String))
-    .name.keep()
-  )
-
-  .with_columns(pl.when(pl.col(pl.Int64) < 0)
-    .then(None)
-    .otherwise(pl.col(pl.Int64))
-    .name.keep()
-  )
-
-  .with_columns(pl.when(pl.col(pl.Float64) < 0)
-    .then(None)
-    .otherwise(pl.col(pl.Float64))
-    .name.keep()
-  )
+airport_delays = delay_proportions(df_fixed_data, "airport_code", "num_of_delays_total")
+airport_plot_data = airport_delays.unpivot(
+  index="airport_code", variable_name="category", value_name="proportion"
 )
 
-df_null_to_missing = (df_empty_to_null
-  .fill_null(pl.lit("missing"))
-  .filter(pl.col("airport_code") != "missing")
-)
-
-df_fixed_data = (df_null_to_missing
-  # Every column with "minutes_delayed" gets missing data changed to the median of the entire column.
-  .with_columns(pl.col("num_of_delays_carrier")
-    .str.replace_all("missing", 
-    pl.col("num_of_delays_carrier").cast(pl.Float64, strict=False).drop_nulls().mean()))
-  .with_columns(pl.col("num_of_delays_carrier").cast(pl.Float64, strict=False))
-
-  .with_columns(pl.col("num_of_delays_late_aircraft")
-    .str.replace_all("missing", 
-    pl.col("num_of_delays_late_aircraft").cast(pl.Float64, strict=False).drop_nulls().mean()))
-  .with_columns(pl.col("num_of_delays_late_aircraft").cast(pl.Float64, strict=False))
-
-  .with_columns(pl.col("num_of_delays_security")
-    .str.replace_all("missing", 
-    pl.col("num_of_delays_security").cast(pl.Float64, strict=False).drop_nulls().mean()))
-  .with_columns(pl.col("num_of_delays_security").cast(pl.Float64, strict=False))
-)
-
-df_sorted_data = (df_fixed_data
-  .group_by("airport_code")
-    .agg(
-      pl.col("num_of_delays_carrier").cast(pl.Float64, strict=False).drop_nulls().sum(),
-      pl.col("num_of_delays_late_aircraft").cast(pl.Float64, strict=False).drop_nulls().sum(),
-      pl.col("num_of_delays_security").cast(pl.Float64, strict=False).drop_nulls().sum())
-)
-
-df_structure = (df_sorted_data
-  .unpivot(index = "airport_code",
-  on=["num_of_delays_carrier", "num_of_delays_late_aircraft", "num_of_delays_security"],
-  variable_name = "category",
-  value_name = "total")
-)
-
-df_structure = df_structure.with_columns(
-    (
-        pl.col("total") /
-        pl.col("total").sum().over("airport_code")
-    ).alias("proportion")
-)
-
-(ggplot(df_structure, aes(x = "airport_code", y = "proportion", fill = "category")) +
+(ggplot(airport_plot_data, aes(x="airport_code", y="proportion", fill="category")) +
   geom_bar(
-    stat = "identity",
-    position = "stack",
+    stat="identity", position="dodge",
+    tooltips=layer_tooltips().title("@category").format("@proportion", ".2%").line("@proportion"),
   ) +
   scale_y_continuous(format=".0%") +
-  scale_x_continuous(format="d") +
   theme_minimal() +
-  ggtitle("Comparing Proportions of Delays") +
-  labs(y = "Total",
-  x = "Airports")
+  labs(title="Share of Delayed Flights by Cause and Airport",
+       y="Share of delayed flights", x="Airport", fill="Delay cause")
 )
 ```
 ```

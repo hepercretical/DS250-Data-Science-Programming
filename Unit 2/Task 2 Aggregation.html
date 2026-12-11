@@ -2261,7 +2261,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-3" id="toc-question-3">QUESTION 3</a></li>
   </ul>
 </nav>
-<div id="44ba8976" class="cell" data-execution_count="1">
+<div id="01ca02a7" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2273,7 +2273,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="b4c92f47" class="cell" data-execution_count="2">
+<div id="acb9c5c1" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html</span></span>
@@ -2287,8 +2287,8 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <section id="question-1" class="level2">
 <h2 class="anchored" data-anchor-id="question-1">QUESTION 1</h2>
 <p><strong>Calculate the sample size (i.e. number of rows in the dataset) for each airport in each year</strong>. What do you notice?</p>
-<p>When you group the airport data by the airport’s name, some of the airports do not have any name string so instead it must be grouped by airport_code.</p>
-<div id="c8810dae" class="cell" data-execution_count="3">
+<p>When you group the airport data by the airport’s name or the airport’s code, some of the airports do not have any string so there can be some data missing.</p>
+<div id="f6d381d7" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -2307,7 +2307,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -2331,9 +2331,9 @@ white-space: pre-wrap;
 </thead>
 <tbody>
 <tr class="odd">
-<td>&quot;SLC&quot;</td>
-<td>2009</td>
-<td>12</td>
+<td>&quot;ATL&quot;</td>
+<td>2013</td>
+<td>9</td>
 </tr>
 <tr class="even">
 <td>&quot;SAN&quot;</td>
@@ -2341,48 +2341,48 @@ white-space: pre-wrap;
 <td>12</td>
 </tr>
 <tr class="odd">
-<td>&quot;SLC&quot;</td>
+<td>&quot;SAN&quot;</td>
 <td>2012</td>
 <td>12</td>
-</tr>
-<tr class="even">
-<td>&quot;SLC&quot;</td>
-<td>2006</td>
-<td>12</td>
-</tr>
-<tr class="odd">
-<td>&quot;ATL&quot;</td>
-<td>2009</td>
-<td>10</td>
-</tr>
-<tr class="even">
-<td>…</td>
-<td>…</td>
-<td>…</td>
-</tr>
-<tr class="odd">
-<td>&quot;ORD&quot;</td>
-<td>2012</td>
-<td>12</td>
-</tr>
-<tr class="even">
-<td>&quot;SFO&quot;</td>
-<td>2014</td>
-<td>12</td>
-</tr>
-<tr class="odd">
-<td>&quot;ATL&quot;</td>
-<td>2012</td>
-<td>10</td>
 </tr>
 <tr class="even">
 <td>&quot;DEN&quot;</td>
-<td>2008</td>
+<td>2010</td>
 <td>12</td>
 </tr>
 <tr class="odd">
-<td>&quot;SFO&quot;</td>
+<td>&quot;ATL&quot;</td>
+<td>2011</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>&quot;SAN&quot;</td>
 <td>2005</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>&quot;SLC&quot;</td>
+<td>2009</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>&quot;IAD&quot;</td>
+<td>2012</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>&quot;DEN&quot;</td>
+<td>2007</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>&quot;ORD&quot;</td>
+<td>2010</td>
 <td>12</td>
 </tr>
 </tbody>
@@ -2396,7 +2396,7 @@ white-space: pre-wrap;
 <p><strong>Which airport has the worst delays?</strong> Describe the metric you chose, and why you chose it to determine the “worst” airport. Your answer should include a summary table that lists (for each airport) the total number of flights, total number of delayed flights, proportion of delayed flights, and average delay time in hours.</p>
 <p>According to the data after it has been grouped and aggregated, the airport with the highest percentage of delayed flights is SFO, or the San Francisco International Airport. At the same time, the airport with the highest average delay time in hours is ORD, or the Chicago O’Hare International Airport which means that if you do have a delay, the average delay time of 1.1 hours.</p>
 <p>Overall, the San Francisco International Airport is the worst since it has the highest percentage of delayed flights by far and has the second longest average delay times of 1.03 hours.</p>
-<div id="6d8478a5" class="cell" data-execution_count="4">
+<div id="a766e91c" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -2430,7 +2430,7 @@ white-space: pre-wrap;
 <span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -2515,8 +2515,8 @@ white-space: pre-wrap;
 <section id="question-3" class="level2">
 <h2 class="anchored" data-anchor-id="question-3">QUESTION 3</h2>
 <p><strong>Create a barplot showing the proportion of all flights that are delayed at each airport. Describe what you learn from this graph.</strong></p>
-<p>From this graph you can easily see that on average, the SFO and ORD airports average the highest percentage of delayed flights per month. At the same time the ATL, DEN, IAD, and SAN airports typically average the same percentage of delayed flights. It is obvious that SLC averages the least percentage of delayed flights in a month with only a handful of outliers months ever reaching above 25%.</p>
-<div id="36a3f7ba" class="cell" data-execution_count="5">
+<p>The overall delay rate was highest at SFO (26.1%), followed by ORD (23.1%). SLC had the lowest rate at 14.6% with ATL, IAD, SAN, and DEN having simmilar rates between 19-20%.</p>
+<div id="18ee9638" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -2536,19 +2536,28 @@ white-space: pre-wrap;
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  df</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  .with_columns(((pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>) <span class="op">/</span> pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>)) <span class="op">*</span> <span class="dv">100</span>).alias(<span class="st">&quot;percent_delayed&quot;</span>))</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>(ggplot(df, aes(x<span class="op">=</span><span class="st">&quot;airport_code&quot;</span>, y<span class="op">=</span><span class="st">&quot;percent_delayed&quot;</span>, fill<span class="op">=</span><span class="st">&quot;airport_code&quot;</span>)) <span class="op">+</span></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>geom_boxplot() <span class="op">+</span></span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>labs(title<span class="op">=</span><span class="st">&quot;Percentage of Flights Delayed each month by Airport&quot;</span>,</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>  x<span class="op">=</span><span class="st">&quot;Airport&quot;</span>,</span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  y<span class="op">=</span><span class="st">&quot;Total Delays&quot;</span>) <span class="op">+</span></span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>theme_minimal())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>airport_delays <span class="op">=</span> (</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  df.group_by(<span class="st">&quot;airport_code&quot;</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  .agg(</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>).<span class="bu">sum</span>().alias(<span class="st">&quot;total_delayed&quot;</span>),</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>).<span class="bu">sum</span>().alias(<span class="st">&quot;total_flights&quot;</span>),</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  .with_columns((pl.col(<span class="st">&quot;total_delayed&quot;</span>) <span class="op">/</span> pl.col(<span class="st">&quot;total_flights&quot;</span>)).alias(<span class="st">&quot;proportion_delayed&quot;</span>))</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  .sort(<span class="st">&quot;proportion_delayed&quot;</span>, descending<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>(</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>  ggplot(airport_delays, aes(x<span class="op">=</span><span class="st">&quot;airport_code&quot;</span>, y<span class="op">=</span><span class="st">&quot;proportion_delayed&quot;</span>)) <span class="op">+</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  geom_bar(stat<span class="op">=</span><span class="st">&quot;identity&quot;</span>, fill<span class="op">=</span><span class="st">&quot;#2b6f91&quot;</span>) <span class="op">+</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  scale_x_discrete(limits<span class="op">=</span>airport_delays[<span class="st">&quot;airport_code&quot;</span>].to_list()) <span class="op">+</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  scale_y_continuous(<span class="bu">format</span><span class="op">=</span><span class="st">&quot;.0%&quot;</span>) <span class="op">+</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  labs(title<span class="op">=</span><span class="st">&quot;Overall Flight Delay Rate by Airport&quot;</span>,</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>       x<span class="op">=</span><span class="st">&quot;Airport&quot;</span>,</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>       y<span class="op">=</span><span class="st">&quot;Share of flights delayed&quot;</span>) <span class="op">+</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  theme_minimal()</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="5">
 
    
        <meta charset="UTF-8">
@@ -2558,7 +2567,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="2NzWRl"></div>
+          <div id="IFEgIu"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2583,123 +2592,68 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("2NzWRl");
+   const containerDiv = document.getElementById("IFEgIu");
    let fig = null;
    
    function renderPlot() {
        if (fig === null) {
            const plotSpec = {
 "data":{
+"airport_code":["SFO","ORD","ATL","IAD","SAN","DEN","SLC"],
+"proportion_delayed":[0.2609554583385706,0.23093945165483096,0.20370957689613678,0.19783083266104648,0.19080428212519965,0.18636588922558467,0.1461894962462163]
 },
 "mapping":{
 "x":"airport_code",
-"y":"percent_delayed",
-"fill":"airport_code"
+"y":"proportion_delayed"
 },
 "data_meta":{
 "series_annotations":[{
 "type":"str",
 "column":"airport_code"
 },{
-"type":"str",
-"column":"airport_name"
-},{
-"type":"str",
-"column":"month"
+"type":"int",
+"column":"total_delayed"
 },{
 "type":"int",
-"column":"year"
-},{
-"type":"int",
-"column":"num_of_flights_total"
-},{
-"type":"str",
-"column":"num_of_delays_carrier"
-},{
-"type":"int",
-"column":"num_of_delays_late_aircraft"
-},{
-"type":"int",
-"column":"num_of_delays_nas"
-},{
-"type":"int",
-"column":"num_of_delays_security"
-},{
-"type":"int",
-"column":"num_of_delays_weather"
-},{
-"type":"int",
-"column":"num_of_delays_total"
-},{
-"type":"int",
-"column":"minutes_delayed_carrier"
-},{
-"type":"int",
-"column":"minutes_delayed_late_aircraft"
-},{
-"type":"int",
-"column":"minutes_delayed_nas"
-},{
-"type":"int",
-"column":"minutes_delayed_security"
-},{
-"type":"int",
-"column":"minutes_delayed_weather"
-},{
-"type":"int",
-"column":"minutes_delayed_total"
+"column":"total_flights"
 },{
 "type":"float",
-"column":"percent_delayed"
+"column":"proportion_delayed"
 }]
 },
 "ggtitle":{
-"text":"Percentage of Flights Delayed each month by Airport"
+"text":"Overall Flight Delay Rate by Airport"
 },
 "guides":{
 "x":{
 "title":"Airport"
 },
 "y":{
-"title":"Total Delays"
+"title":"Share of flights delayed"
 }
 },
 "theme":{
 "name":"minimal"
 },
 "kind":"plot",
-"scales":[],
-"layers":[{
-"geom":"boxplot",
-"mapping":{
-},
-"data_meta":{
-},
-"data":{
-"..middle..":[19.527632427782954,18.33156823183197,19.215912392712358,22.226116788848998,18.576383318686855,25.296129912281017,13.439031319093257],
-"..lower..":[15.17299571925056,15.043665159781163,15.640957729907958,17.763648364409228,15.405001346565363,22.017731023998767,10.843535593471968],
-"..upper..":[24.412320614685825,22.057168249608775,22.219447470572774,27.35117000367336,22.039931708753816,30.446761362485624,16.349895246758553],
-"..ymin..":[9.410514793470911,6.613226452905812,9.942455242966751,7.987963891675025,7.973630513263225,10.40599853694221,5.982647296206618],
-"..ymax..":[37.83004727314655,31.98909806692576,31.4509122502172,39.34326651659699,31.96894848270995,41.375569537860706,23.739116149170364],
-"airport_code":["ATL","DEN","IAD","ORD","SAN","SFO","SLC"]
-}
+"scales":[{
+"aesthetic":"x",
+"limits":["SFO","ORD","ATL","IAD","SAN","DEN","SLC"],
+"discrete":true,
+"reverse":false
 },{
-"geom":"point",
-"stat":"boxplot_outlier",
+"aesthetic":"y",
+"format":".0%"
+}],
+"layers":[{
+"geom":"bar",
+"stat":"identity",
 "mapping":{
 },
-"show_legend":false,
-"na_rm":true,
 "data_meta":{
 },
+"fill":"#2b6f91",
 "data":{
-"..middle..":[19.527632427782954,18.33156823183197,18.33156823183197,19.215912392712358,22.226116788848998,18.576383318686855,25.296129912281017,13.439031319093257,13.439031319093257,13.439031319093257,13.439031319093257,13.439031319093257,13.439031319093257,13.439031319093257,13.439031319093257],
-"..lower..":[15.17299571925056,15.043665159781163,15.043665159781163,15.640957729907958,17.763648364409228,15.405001346565363,22.017731023998767,10.843535593471968,10.843535593471968,10.843535593471968,10.843535593471968,10.843535593471968,10.843535593471968,10.843535593471968,10.843535593471968],
-"..upper..":[24.412320614685825,22.057168249608775,22.057168249608775,22.219447470572774,27.35117000367336,22.039931708753816,30.446761362485624,16.349895246758553,16.349895246758553,16.349895246758553,16.349895246758553,16.349895246758553,16.349895246758553,16.349895246758553,16.349895246758553],
-"..ymin..":[9.410514793470911,6.613226452905812,6.613226452905812,9.942455242966751,7.987963891675025,7.973630513263225,10.40599853694221,5.982647296206618,5.982647296206618,5.982647296206618,5.982647296206618,5.982647296206618,5.982647296206618,5.982647296206618,5.982647296206618],
-"..ymax..":[37.83004727314655,31.98909806692576,31.98909806692576,31.4509122502172,39.34326651659699,31.96894848270995,41.375569537860706,23.739116149170364,23.739116149170364,23.739116149170364,23.739116149170364,23.739116149170364,23.739116149170364,23.739116149170364,23.739116149170364],
-"airport_code":["ATL","DEN","DEN","IAD","ORD","SAN","SFO","SLC","SLC","SLC","SLC","SLC","SLC","SLC","SLC"],
-"percent_delayed":[NaN,37.034837688044334,33.75551818372924,33.840947546531304,41.82064588635838,NaN,44.38581314878893,29.687371789611884,25.247479792934342,34.69321677189574,28.283726949207377,29.61598673911042,26.591832784981612,29.696738508487506,25.92423028499485]
 }
 }],
 "metainfo_list":[],

@@ -2262,7 +2262,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-4" id="toc-question-4">QUESTION 4</a></li>
   </ul>
 </nav>
-<div id="f4461573" class="cell" data-execution_count="1">
+<div id="1916cde7" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2274,7 +2274,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="af136c10" class="cell" data-execution_count="2">
+<div id="fd4da28b" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html</span></span>
@@ -2297,7 +2297,9 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <li>All other rows can be assigned a value of ‘Unknown’</li>
 </ol></li>
 </ol>
-<div id="0fe25579" class="cell" data-execution_count="3">
+<p>This chart includes the new ‘season’ column that is created based on the month in the same row. All flights in January, Febuary, and March are labeled as Winter in their row while April, May, and June are labeled as Spring. July, August, and September are labeled as Summer and, finally, October, November, and December are labeled as Fall.</p>
+<p>If a row does not have a month that matches these four seasons, it is labeled as Unknown. (This includes the correct spelling of February, which is not be included with the Winter seasons.)</p>
+<div id="9102a3a2" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -2319,11 +2321,12 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    .then(pl.lit(<span class="st">&quot;Fall&quot;</span>))</span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.lit(<span class="st">&quot;Unknown&quot;</span>))</span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    .alias(<span class="st">&quot;season&quot;</span>))</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    .select(<span class="st">&quot;month&quot;</span>, <span class="st">&quot;season&quot;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -2331,269 +2334,61 @@ text-align: right;
 white-space: pre-wrap;
 }
 </style>
-<small>shape: (924, 18)</small>
+<small>shape: (924, 2)</small>
 <table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">airport_code</th>
-<th data-quarto-table-cell-role="th">airport_name</th>
 <th data-quarto-table-cell-role="th">month</th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">num_of_flights_total</th>
-<th data-quarto-table-cell-role="th">num_of_delays_carrier</th>
-<th data-quarto-table-cell-role="th">num_of_delays_late_aircraft</th>
-<th data-quarto-table-cell-role="th">num_of_delays_nas</th>
-<th data-quarto-table-cell-role="th">num_of_delays_security</th>
-<th data-quarto-table-cell-role="th">num_of_delays_weather</th>
-<th data-quarto-table-cell-role="th">num_of_delays_total</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_carrier</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_late_aircraft</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_nas</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_security</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_weather</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_total</th>
 <th data-quarto-table-cell-role="th">season</th>
 </tr>
 <tr class="even">
 <td>str</td>
 <td>str</td>
-<td>str</td>
-<td>i64</td>
-<td>i64</td>
-<td>str</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>str</td>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>&quot;ATL&quot;</td>
-<td>&quot;Atlanta, GA: Hartsfield-Jackso…</td>
 <td>&quot;January&quot;</td>
-<td>2005</td>
-<td>35048</td>
-<td>&quot;1500+&quot;</td>
-<td>-999</td>
-<td>4598</td>
-<td>10</td>
-<td>448</td>
-<td>8355</td>
-<td>116423</td>
-<td>104415</td>
-<td>207467</td>
-<td>297</td>
-<td>36931</td>
-<td>465533</td>
 <td>&quot;Winter&quot;</td>
 </tr>
 <tr class="even">
-<td>&quot;DEN&quot;</td>
-<td>&quot;Denver, CO: Denver Internation…</td>
 <td>&quot;January&quot;</td>
-<td>2005</td>
-<td>12687</td>
-<td>&quot;1041&quot;</td>
-<td>928</td>
-<td>935</td>
-<td>11</td>
-<td>233</td>
-<td>3153</td>
-<td>53537</td>
-<td>70301</td>
-<td>36817</td>
-<td>363</td>
-<td>21779</td>
-<td>182797</td>
 <td>&quot;Winter&quot;</td>
 </tr>
 <tr class="odd">
-<td>&quot;IAD&quot;</td>
-<td>&quot;&quot;</td>
 <td>&quot;January&quot;</td>
-<td>2005</td>
-<td>12381</td>
-<td>&quot;414&quot;</td>
-<td>1058</td>
-<td>895</td>
-<td>4</td>
-<td>61</td>
-<td>2430</td>
-<td>null</td>
-<td>70919</td>
-<td>35660</td>
-<td>208</td>
-<td>4497</td>
-<td>134881</td>
 <td>&quot;Winter&quot;</td>
 </tr>
 <tr class="even">
-<td>&quot;ORD&quot;</td>
-<td>&quot;Chicago, IL: Chicago O&#39;Hare In…</td>
 <td>&quot;January&quot;</td>
-<td>2005</td>
-<td>28194</td>
-<td>&quot;1197&quot;</td>
-<td>2255</td>
-<td>5415</td>
-<td>5</td>
-<td>306</td>
-<td>9178</td>
-<td>88691</td>
-<td>160811</td>
-<td>364382</td>
-<td>151</td>
-<td>24859</td>
-<td>638894</td>
 <td>&quot;Winter&quot;</td>
 </tr>
 <tr class="odd">
-<td>&quot;SAN&quot;</td>
-<td>&quot;San Diego, CA: San Diego Inter…</td>
 <td>&quot;January&quot;</td>
-<td>2005</td>
-<td>7283</td>
-<td>&quot;572&quot;</td>
-<td>680</td>
-<td>638</td>
-<td>7</td>
-<td>56</td>
-<td>1952</td>
-<td>27436</td>
-<td>38445</td>
-<td>21127</td>
-<td>218</td>
-<td>4326</td>
-<td>91552</td>
 <td>&quot;Winter&quot;</td>
 </tr>
 <tr class="even">
 <td>…</td>
 <td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
 </tr>
 <tr class="odd">
-<td>&quot;IAD&quot;</td>
-<td>&quot;Washington, DC: Washington Dul…</td>
 <td>&quot;December&quot;</td>
-<td>2015</td>
-<td>2799</td>
-<td>&quot;182&quot;</td>
-<td>183</td>
-<td>61</td>
-<td>0</td>
-<td>17</td>
-<td>443</td>
-<td>null</td>
-<td>15438</td>
-<td>2826</td>
-<td>0</td>
-<td>1825</td>
-<td>31164</td>
 <td>&quot;Fall&quot;</td>
 </tr>
 <tr class="even">
-<td>&quot;ORD&quot;</td>
-<td>&quot;Chicago, IL: Chicago O&#39;Hare In…</td>
 <td>&quot;December&quot;</td>
-<td>2015</td>
-<td>25568</td>
-<td>&quot;923&quot;</td>
-<td>1755</td>
-<td>1364</td>
-<td>11</td>
-<td>180</td>
-<td>4233</td>
-<td>80962</td>
-<td>132055</td>
-<td>72045</td>
-<td>435</td>
-<td>22459</td>
-<td>307956</td>
 <td>&quot;Fall&quot;</td>
 </tr>
 <tr class="odd">
-<td>&quot;SAN&quot;</td>
-<td>&quot;San Diego, CA: San Diego Inter…</td>
 <td>&quot;n/a&quot;</td>
-<td>2015</td>
-<td>6231</td>
-<td>&quot;480&quot;</td>
-<td>606</td>
-<td>256</td>
-<td>5</td>
-<td>37</td>
-<td>1383</td>
-<td>25402</td>
-<td>35796</td>
-<td>9038</td>
-<td>161</td>
-<td>2742</td>
-<td>73139</td>
 <td>&quot;Unknown&quot;</td>
 </tr>
 <tr class="even">
-<td>&quot;SFO&quot;</td>
-<td>&quot;San Francisco, CA: San Francis…</td>
 <td>&quot;December&quot;</td>
-<td>2015</td>
-<td>13833</td>
-<td>&quot;757&quot;</td>
-<td>1180</td>
-<td>2372</td>
-<td>9</td>
-<td>147</td>
-<td>4465</td>
-<td>55283</td>
-<td>96703</td>
-<td>193525</td>
-<td>285</td>
-<td>13788</td>
-<td>359584</td>
 <td>&quot;Fall&quot;</td>
 </tr>
 <tr class="odd">
-<td>&quot;SLC&quot;</td>
-<td>&quot;Salt Lake City, UT: Salt Lake …</td>
 <td>&quot;December&quot;</td>
-<td>2015</td>
-<td>8804</td>
-<td>&quot;483&quot;</td>
-<td>796</td>
-<td>404</td>
-<td>5</td>
-<td>56</td>
-<td>1745</td>
-<td>37354</td>
-<td>49549</td>
-<td>13515</td>
-<td>158</td>
-<td>6693</td>
-<td>107269</td>
 <td>&quot;Fall&quot;</td>
 </tr>
 </tbody>
@@ -2607,7 +2402,8 @@ white-space: pre-wrap;
 <ol type="1">
 <li><strong>Divide all the columns by 1000 whose name starts with num_of.</strong> Be sure to first filter out rows that contain problematic values for the columns like -999 or 1500+.</li>
 </ol>
-<div id="e715f62a" class="cell" data-execution_count="4">
+<p>This chart shows the columns that start with ‘num_of’ after the data within the dataframe has been cleaned and they have all been divided by 1000.</p>
+<div id="8b5891eb" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -2619,25 +2415,32 @@ white-space: pre-wrap;
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_json(<span class="st">&quot;flights.json&quot;</span>)</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (df.with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>flight_counts <span class="op">=</span> pl.col(<span class="st">&quot;^num_of.*$&quot;</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>clean_flights <span class="op">=</span> df.<span class="bu">filter</span>(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    pl.all_horizontal(flight_counts.cast(pl.String).<span class="bu">str</span>.contains(<span class="vs">r&quot;</span><span class="dv">^</span><span class="pp">[0-9]</span><span class="op">+</span><span class="dv">$</span><span class="vs">&quot;</span>))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (clean_flights.with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>        .select(<span class="st">&quot;num_of_flights_total&quot;</span>, <span class="st">&quot;num_of_delays_carrier&quot;</span>, <span class="st">&quot;num_of_delays_late_aircraft&quot;</span>, <span class="st">&quot;num_of_delays_nas&quot;</span>, <span class="st">&quot;num_of_delays_security&quot;</span>, <span class="st">&quot;num_of_delays_weather&quot;</span>, <span class="st">&quot;num_of_delays_total&quot;</span>)</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -2645,14 +2448,10 @@ text-align: right;
 white-space: pre-wrap;
 }
 </style>
-<small>shape: (924, 17)</small>
+<small>shape: (843, 7)</small>
 <table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">airport_code</th>
-<th data-quarto-table-cell-role="th">airport_name</th>
-<th data-quarto-table-cell-role="th">month</th>
-<th data-quarto-table-cell-role="th">year</th>
 <th data-quarto-table-cell-role="th">num_of_flights_total</th>
 <th data-quarto-table-cell-role="th">num_of_delays_carrier</th>
 <th data-quarto-table-cell-role="th">num_of_delays_late_aircraft</th>
@@ -2660,18 +2459,8 @@ white-space: pre-wrap;
 <th data-quarto-table-cell-role="th">num_of_delays_security</th>
 <th data-quarto-table-cell-role="th">num_of_delays_weather</th>
 <th data-quarto-table-cell-role="th">num_of_delays_total</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_carrier</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_late_aircraft</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_nas</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_security</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_weather</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_total</th>
 </tr>
 <tr class="even">
-<td>str</td>
-<td>str</td>
-<td>str</td>
-<td>i64</td>
 <td>f64</td>
 <td>f64</td>
 <td>f64</td>
@@ -2679,39 +2468,10 @@ white-space: pre-wrap;
 <td>f64</td>
 <td>f64</td>
 <td>f64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>&quot;ATL&quot;</td>
-<td>&quot;Atlanta, GA: Hartsfield-Jackso…</td>
-<td>&quot;January&quot;</td>
-<td>2005</td>
-<td>35.048</td>
-<td>null</td>
-<td>-0.999</td>
-<td>4.598</td>
-<td>0.01</td>
-<td>0.448</td>
-<td>8.355</td>
-<td>116423</td>
-<td>104415</td>
-<td>207467</td>
-<td>297</td>
-<td>36931</td>
-<td>465533</td>
-</tr>
-<tr class="even">
-<td>&quot;DEN&quot;</td>
-<td>&quot;Denver, CO: Denver Internation…</td>
-<td>&quot;January&quot;</td>
-<td>2005</td>
 <td>12.687</td>
 <td>1.041</td>
 <td>0.928</td>
@@ -2719,18 +2479,8 @@ white-space: pre-wrap;
 <td>0.011</td>
 <td>0.233</td>
 <td>3.153</td>
-<td>53537</td>
-<td>70301</td>
-<td>36817</td>
-<td>363</td>
-<td>21779</td>
-<td>182797</td>
 </tr>
-<tr class="odd">
-<td>&quot;IAD&quot;</td>
-<td>&quot;&quot;</td>
-<td>&quot;January&quot;</td>
-<td>2005</td>
+<tr class="even">
 <td>12.381</td>
 <td>0.414</td>
 <td>1.058</td>
@@ -2738,18 +2488,8 @@ white-space: pre-wrap;
 <td>0.004</td>
 <td>0.061</td>
 <td>2.43</td>
-<td>null</td>
-<td>70919</td>
-<td>35660</td>
-<td>208</td>
-<td>4497</td>
-<td>134881</td>
 </tr>
-<tr class="even">
-<td>&quot;ORD&quot;</td>
-<td>&quot;Chicago, IL: Chicago O&#39;Hare In…</td>
-<td>&quot;January&quot;</td>
-<td>2005</td>
+<tr class="odd">
 <td>28.194</td>
 <td>1.197</td>
 <td>2.255</td>
@@ -2757,18 +2497,8 @@ white-space: pre-wrap;
 <td>0.005</td>
 <td>0.306</td>
 <td>9.178</td>
-<td>88691</td>
-<td>160811</td>
-<td>364382</td>
-<td>151</td>
-<td>24859</td>
-<td>638894</td>
 </tr>
-<tr class="odd">
-<td>&quot;SAN&quot;</td>
-<td>&quot;San Diego, CA: San Diego Inter…</td>
-<td>&quot;January&quot;</td>
-<td>2005</td>
+<tr class="even">
 <td>7.283</td>
 <td>0.572</td>
 <td>0.68</td>
@@ -2776,12 +2506,15 @@ white-space: pre-wrap;
 <td>0.007</td>
 <td>0.056</td>
 <td>1.952</td>
-<td>27436</td>
-<td>38445</td>
-<td>21127</td>
-<td>218</td>
-<td>4326</td>
-<td>91552</td>
+</tr>
+<tr class="odd">
+<td>10.274</td>
+<td>0.798</td>
+<td>0.733</td>
+<td>1.166</td>
+<td>0.007</td>
+<td>0.114</td>
+<td>2.816</td>
 </tr>
 <tr class="even">
 <td>…</td>
@@ -2791,22 +2524,8 @@ white-space: pre-wrap;
 <td>…</td>
 <td>…</td>
 <td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
-<td>…</td>
 </tr>
 <tr class="odd">
-<td>&quot;IAD&quot;</td>
-<td>&quot;Washington, DC: Washington Dul…</td>
-<td>&quot;December&quot;</td>
-<td>2015</td>
 <td>2.799</td>
 <td>0.182</td>
 <td>0.183</td>
@@ -2814,18 +2533,8 @@ white-space: pre-wrap;
 <td>0.0</td>
 <td>0.017</td>
 <td>0.443</td>
-<td>null</td>
-<td>15438</td>
-<td>2826</td>
-<td>0</td>
-<td>1825</td>
-<td>31164</td>
 </tr>
 <tr class="even">
-<td>&quot;ORD&quot;</td>
-<td>&quot;Chicago, IL: Chicago O&#39;Hare In…</td>
-<td>&quot;December&quot;</td>
-<td>2015</td>
 <td>25.568</td>
 <td>0.923</td>
 <td>1.755</td>
@@ -2833,18 +2542,8 @@ white-space: pre-wrap;
 <td>0.011</td>
 <td>0.18</td>
 <td>4.233</td>
-<td>80962</td>
-<td>132055</td>
-<td>72045</td>
-<td>435</td>
-<td>22459</td>
-<td>307956</td>
 </tr>
 <tr class="odd">
-<td>&quot;SAN&quot;</td>
-<td>&quot;San Diego, CA: San Diego Inter…</td>
-<td>&quot;n/a&quot;</td>
-<td>2015</td>
 <td>6.231</td>
 <td>0.48</td>
 <td>0.606</td>
@@ -2852,18 +2551,8 @@ white-space: pre-wrap;
 <td>0.005</td>
 <td>0.037</td>
 <td>1.383</td>
-<td>25402</td>
-<td>35796</td>
-<td>9038</td>
-<td>161</td>
-<td>2742</td>
-<td>73139</td>
 </tr>
 <tr class="even">
-<td>&quot;SFO&quot;</td>
-<td>&quot;San Francisco, CA: San Francis…</td>
-<td>&quot;December&quot;</td>
-<td>2015</td>
 <td>13.833</td>
 <td>0.757</td>
 <td>1.18</td>
@@ -2871,18 +2560,8 @@ white-space: pre-wrap;
 <td>0.009</td>
 <td>0.147</td>
 <td>4.465</td>
-<td>55283</td>
-<td>96703</td>
-<td>193525</td>
-<td>285</td>
-<td>13788</td>
-<td>359584</td>
 </tr>
 <tr class="odd">
-<td>&quot;SLC&quot;</td>
-<td>&quot;Salt Lake City, UT: Salt Lake …</td>
-<td>&quot;December&quot;</td>
-<td>2015</td>
 <td>8.804</td>
 <td>0.483</td>
 <td>0.796</td>
@@ -2890,12 +2569,6 @@ white-space: pre-wrap;
 <td>0.005</td>
 <td>0.056</td>
 <td>1.745</td>
-<td>37354</td>
-<td>49549</td>
-<td>13515</td>
-<td>158</td>
-<td>6693</td>
-<td>107269</td>
 </tr>
 </tbody>
 </table>
@@ -2915,7 +2588,8 @@ white-space: pre-wrap;
 <li>From April through August, 40% of delayed flights in the NAS category are due to weather. The rest of the months, the proportion rises to 65%</li>
 </ol></li>
 </ol>
-<div id="b2d72292" class="cell" data-execution_count="5">
+<p>This table shows the first five rows of the dataset for calculating weather delays that include delays that may have been listed at late_aircraft or nas but were actually due to less severe weather. The sum of the 3 columns give the true total of all weather related delays during that month.</p>
+<div id="06ce84b1" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -2927,32 +2601,38 @@ white-space: pre-wrap;
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_json(<span class="st">&quot;flights.json&quot;</span>)</span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># These are the columns I made in the previous question.</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (df.with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (df.with_columns(((pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>) <span class="op">+</span> </span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>                        pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).mul(<span class="fl">.30</span>) <span class="op">+</span> </span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>                        pl.when((pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;April&quot;</span>, <span class="st">&quot;May&quot;</span>, <span class="st">&quot;June&quot;</span>, <span class="st">&quot;July&quot;</span>, <span class="st">&quot;August&quot;</span>]))).then(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).mul(<span class="fl">.40</span>)).otherwise(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).mul(<span class="fl">.65</span>))) <span class="op">*</span> </span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>                        <span class="dv">1000</span>).alias(<span class="st">&quot;total_weather_delays&quot;</span>))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean the data just as before.</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>flight_counts <span class="op">=</span> pl.col(<span class="st">&quot;^num_of.*$&quot;</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>clean_flights <span class="op">=</span> df.<span class="bu">filter</span>(</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    pl.all_horizontal(flight_counts.cast(pl.String).<span class="bu">str</span>.contains(<span class="vs">r&quot;</span><span class="dv">^</span><span class="pp">[0-9]</span><span class="op">+</span><span class="dv">$</span><span class="vs">&quot;</span>))</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (clean_flights.with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
 <span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>df.head(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (df.with_columns(((pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>) <span class="op">+</span> </span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>                        pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).mul(<span class="fl">.30</span>) <span class="op">+</span> </span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>                        pl.when((pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;April&quot;</span>, <span class="st">&quot;May&quot;</span>, <span class="st">&quot;June&quot;</span>, <span class="st">&quot;July&quot;</span>, <span class="st">&quot;August&quot;</span>]))).then(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).mul(<span class="fl">.40</span>)).otherwise(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).mul(<span class="fl">.65</span>)))).alias(<span class="st">&quot;total_weather_delays&quot;</span>))</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>        .select(<span class="st">&quot;month&quot;</span>, <span class="st">&quot;num_of_delays_weather&quot;</span>, <span class="st">&quot;num_of_delays_late_aircraft&quot;</span>, <span class="st">&quot;num_of_delays_nas&quot;</span>, <span class="st">&quot;total_weather_delays&quot;</span>)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>df.head(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="11">
 <div><style>
 .dataframe > thead > tr,
 .dataframe > tbody > tr {
@@ -2960,150 +2640,59 @@ text-align: right;
 white-space: pre-wrap;
 }
 </style>
-<small>shape: (5, 18)</small>
+<small>shape: (5, 5)</small>
 <table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">airport_code</th>
-<th data-quarto-table-cell-role="th">airport_name</th>
 <th data-quarto-table-cell-role="th">month</th>
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">num_of_flights_total</th>
-<th data-quarto-table-cell-role="th">num_of_delays_carrier</th>
+<th data-quarto-table-cell-role="th">num_of_delays_weather</th>
 <th data-quarto-table-cell-role="th">num_of_delays_late_aircraft</th>
 <th data-quarto-table-cell-role="th">num_of_delays_nas</th>
-<th data-quarto-table-cell-role="th">num_of_delays_security</th>
-<th data-quarto-table-cell-role="th">num_of_delays_weather</th>
-<th data-quarto-table-cell-role="th">num_of_delays_total</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_carrier</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_late_aircraft</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_nas</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_security</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_weather</th>
-<th data-quarto-table-cell-role="th">minutes_delayed_total</th>
 <th data-quarto-table-cell-role="th">total_weather_delays</th>
 </tr>
 <tr class="even">
 <td>str</td>
-<td>str</td>
-<td>str</td>
-<td>i64</td>
 <td>f64</td>
 <td>f64</td>
 <td>f64</td>
-<td>f64</td>
-<td>f64</td>
-<td>f64</td>
-<td>f64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
-<td>i64</td>
 <td>f64</td>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>&quot;ATL&quot;</td>
-<td>&quot;Atlanta, GA: Hartsfield-Jackso…</td>
 <td>&quot;January&quot;</td>
-<td>2005</td>
-<td>35.048</td>
-<td>null</td>
-<td>-0.999</td>
-<td>4.598</td>
-<td>0.01</td>
-<td>0.448</td>
-<td>8.355</td>
-<td>116423</td>
-<td>104415</td>
-<td>207467</td>
-<td>297</td>
-<td>36931</td>
-<td>465533</td>
-<td>3137.0</td>
-</tr>
-<tr class="even">
-<td>&quot;DEN&quot;</td>
-<td>&quot;Denver, CO: Denver Internation…</td>
-<td>&quot;January&quot;</td>
-<td>2005</td>
-<td>12.687</td>
-<td>1.041</td>
+<td>0.233</td>
 <td>0.928</td>
 <td>0.935</td>
-<td>0.011</td>
-<td>0.233</td>
-<td>3.153</td>
-<td>53537</td>
-<td>70301</td>
-<td>36817</td>
-<td>363</td>
-<td>21779</td>
-<td>182797</td>
-<td>1119.15</td>
-</tr>
-<tr class="odd">
-<td>&quot;IAD&quot;</td>
-<td>&quot;&quot;</td>
-<td>&quot;January&quot;</td>
-<td>2005</td>
-<td>12.381</td>
-<td>0.414</td>
-<td>1.058</td>
-<td>0.895</td>
-<td>0.004</td>
-<td>0.061</td>
-<td>2.43</td>
-<td>null</td>
-<td>70919</td>
-<td>35660</td>
-<td>208</td>
-<td>4497</td>
-<td>134881</td>
-<td>960.15</td>
+<td>1.11915</td>
 </tr>
 <tr class="even">
-<td>&quot;ORD&quot;</td>
-<td>&quot;Chicago, IL: Chicago O&#39;Hare In…</td>
 <td>&quot;January&quot;</td>
-<td>2005</td>
-<td>28.194</td>
-<td>1.197</td>
-<td>2.255</td>
-<td>5.415</td>
-<td>0.005</td>
-<td>0.306</td>
-<td>9.178</td>
-<td>88691</td>
-<td>160811</td>
-<td>364382</td>
-<td>151</td>
-<td>24859</td>
-<td>638894</td>
-<td>4502.25</td>
+<td>0.061</td>
+<td>1.058</td>
+<td>0.895</td>
+<td>0.96015</td>
 </tr>
 <tr class="odd">
-<td>&quot;SAN&quot;</td>
-<td>&quot;San Diego, CA: San Diego Inter…</td>
 <td>&quot;January&quot;</td>
-<td>2005</td>
-<td>7.283</td>
-<td>0.572</td>
+<td>0.306</td>
+<td>2.255</td>
+<td>5.415</td>
+<td>4.50225</td>
+</tr>
+<tr class="even">
+<td>&quot;January&quot;</td>
+<td>0.056</td>
 <td>0.68</td>
 <td>0.638</td>
-<td>0.007</td>
-<td>0.056</td>
-<td>1.952</td>
-<td>27436</td>
-<td>38445</td>
-<td>21127</td>
-<td>218</td>
-<td>4326</td>
-<td>91552</td>
-<td>674.7</td>
+<td>0.6747</td>
+</tr>
+<tr class="odd">
+<td>&quot;January&quot;</td>
+<td>0.114</td>
+<td>0.733</td>
+<td>1.166</td>
+<td>1.0918</td>
 </tr>
 </tbody>
 </table>
@@ -3117,7 +2706,7 @@ white-space: pre-wrap;
 <li><strong>Using the new weather variable calculated above, create a boxplot showing the distribution of flights delayed by weather for each season. Describe what you learn from this graph.</strong></li>
 </ol>
 <p>From these box plots, we can see that most weather related flight delays occur in the Winter and Fall months, with the Winter being the highest of all four seasons. On the other hand, Spring is the season with the least amount of weather related flight delays. Likely because Winter tends to have weather patterns that interfere with flight more than any other season, for example snow and ice storms.</p>
-<div id="eff41526" class="cell" data-execution_count="6">
+<div id="c3dfd22b" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -3127,44 +2716,44 @@ white-space: pre-wrap;
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> lets_plot <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_json(<span class="st">&quot;flights.json&quot;</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> clean_flights</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co"># These are the columns I made in the previous question.</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (df.with_columns(pl.when(pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;January&quot;</span>, <span class="st">&quot;Febuary&quot;</span>, <span class="st">&quot;March&quot;</span>])).then(pl.lit(<span class="st">&quot;Winter&quot;</span>))</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    .when(pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;April&quot;</span>, <span class="st">&quot;May&quot;</span>, <span class="st">&quot;June&quot;</span>])).then(pl.lit(<span class="st">&quot;Spring&quot;</span>))</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    .when(pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;July&quot;</span>, <span class="st">&quot;August&quot;</span>, <span class="st">&quot;September&quot;</span>])).then(pl.lit(<span class="st">&quot;Summer&quot;</span>))</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    .when(pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;October&quot;</span>, <span class="st">&quot;November&quot;</span>, <span class="st">&quot;December&quot;</span>])).then(pl.lit(<span class="st">&quot;Fall&quot;</span>))</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.lit(<span class="st">&quot;Unknown&quot;</span>))</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    .alias(<span class="st">&quot;season&quot;</span>))</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>        .with_columns(((pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>) <span class="op">+</span> </span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>                        pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).mul(<span class="fl">.30</span>) <span class="op">+</span> </span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>                        pl.when((pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;April&quot;</span>, <span class="st">&quot;May&quot;</span>, <span class="st">&quot;June&quot;</span>, <span class="st">&quot;July&quot;</span>, <span class="st">&quot;August&quot;</span>]))).then(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).mul(<span class="fl">.40</span>)).otherwise(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).mul(<span class="fl">.65</span>))) <span class="op">*</span> </span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>                        <span class="dv">1000</span>).alias(<span class="st">&quot;total_weather_delays&quot;</span>))</span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># These are the columns I made in the previous question.</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> (df.with_columns(pl.when(pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;January&quot;</span>, <span class="st">&quot;Febuary&quot;</span>, <span class="st">&quot;March&quot;</span>])).then(pl.lit(<span class="st">&quot;Winter&quot;</span>))</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    .when(pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;April&quot;</span>, <span class="st">&quot;May&quot;</span>, <span class="st">&quot;June&quot;</span>])).then(pl.lit(<span class="st">&quot;Spring&quot;</span>))</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    .when(pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;July&quot;</span>, <span class="st">&quot;August&quot;</span>, <span class="st">&quot;September&quot;</span>])).then(pl.lit(<span class="st">&quot;Summer&quot;</span>))</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    .when(pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;October&quot;</span>, <span class="st">&quot;November&quot;</span>, <span class="st">&quot;December&quot;</span>])).then(pl.lit(<span class="st">&quot;Fall&quot;</span>))</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.lit(<span class="st">&quot;Unknown&quot;</span>))</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    .alias(<span class="st">&quot;season&quot;</span>))</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_flights_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>        .with_columns(pl.col(<span class="st">&quot;num_of_delays_total&quot;</span>) <span class="op">/</span> <span class="dv">1000</span>)</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>        .with_columns(((pl.col(<span class="st">&quot;num_of_delays_weather&quot;</span>) <span class="op">+</span> </span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>                        pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).mul(<span class="fl">.30</span>) <span class="op">+</span> </span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>                        pl.when((pl.col(<span class="st">&quot;month&quot;</span>).is_in([<span class="st">&quot;April&quot;</span>, <span class="st">&quot;May&quot;</span>, <span class="st">&quot;June&quot;</span>, <span class="st">&quot;July&quot;</span>, <span class="st">&quot;August&quot;</span>]))).then(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).mul(<span class="fl">.40</span>)).otherwise(pl.col(<span class="st">&quot;num_of_delays_nas&quot;</span>).mul(<span class="fl">.65</span>)))).alias(<span class="st">&quot;total_weather_delays&quot;</span>))</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>(ggplot(df, aes(x<span class="op">=</span><span class="st">&quot;season&quot;</span>, y<span class="op">=</span><span class="st">&quot;total_weather_delays&quot;</span>, fill<span class="op">=</span><span class="st">&quot;season&quot;</span>)) <span class="op">+</span></span>
 <span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>geom_boxplot() <span class="op">+</span></span>
 <span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>labs(title<span class="op">=</span><span class="st">&quot;Distribution of Flights Delayed by Weather for Each Season&quot;</span>,</span>
 <span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>     x<span class="op">=</span><span class="st">&quot;Season&quot;</span>,</span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>     y<span class="op">=</span><span class="st">&quot;Total Weather Delays&quot;</span>) <span class="op">+</span></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>     y<span class="op">=</span><span class="st">&quot;Total Weather Delays (thousands)&quot;</span>) <span class="op">+</span></span>
 <span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>theme_minimal())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="12">
 
    
        <meta charset="UTF-8">
@@ -3174,7 +2763,7 @@ white-space: pre-wrap;
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="WqS0Ma"></div>
+          <div id="m8rJw4"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -3199,7 +2788,7 @@ white-space: pre-wrap;
        };
    }
    
-   const containerDiv = document.getElementById("WqS0Ma");
+   const containerDiv = document.getElementById("m8rJw4");
    let fig = null;
    
    function renderPlot() {
@@ -3280,7 +2869,7 @@ white-space: pre-wrap;
 "title":"Season"
 },
 "y":{
-"title":"Total Weather Delays"
+"title":"Total Weather Delays (thousands)"
 }
 },
 "theme":{
@@ -3295,11 +2884,11 @@ white-space: pre-wrap;
 "data_meta":{
 },
 "data":{
-"..middle..":[1058.3000000000002,794.6,856.35,959.0250000000001,647.0500000000002],
-"..lower..":[469.42499999999995,341.20000000000005,369.3,410.70000000000005,413.05],
-"..upper..":[1860.0500000000002,1389.0,1498.5,1631.15,1776.1],
-"..ymin..":[162.75,103.50000000000001,138.7,89.05,228.8],
-"..ymax..":[3940.2000000000003,2936.1000000000004,3086.4,3393.0,3313.0500000000006],
+"..middle..":[0.9126000000000001,0.6564,0.726,0.7971,0.6055750000000001],
+"..lower..":[0.44135,0.33645,0.3542,0.37557500000000005,0.41305000000000003],
+"..upper..":[1.59725,1.2309,1.3389000000000002,1.462625,1.649175],
+"..ymin..":[0.16275,0.10350000000000001,0.1387,0.08904999999999999,0.2288],
+"..ymax..":[3.2257,2.434,2.7343,3.02335,2.97375],
 "season":["Winter","Spring","Summer","Fall","Unknown"]
 }
 },{
@@ -3312,17 +2901,17 @@ white-space: pre-wrap;
 "data_meta":{
 },
 "data":{
-"..middle..":[1058.3000000000002,1058.3000000000002,1058.3000000000002,1058.3000000000002,1058.3000000000002,1058.3000000000002,794.6,794.6,794.6,856.35,856.35,856.35,856.35,856.35,856.35,856.35,959.0250000000001,959.0250000000001,959.0250000000001,959.0250000000001,959.0250000000001,959.0250000000001,959.0250000000001,959.0250000000001,959.0250000000001,959.0250000000001,959.0250000000001,647.0500000000002],
-"..lower..":[469.42499999999995,469.42499999999995,469.42499999999995,469.42499999999995,469.42499999999995,469.42499999999995,341.20000000000005,341.20000000000005,341.20000000000005,369.3,369.3,369.3,369.3,369.3,369.3,369.3,410.70000000000005,410.70000000000005,410.70000000000005,410.70000000000005,410.70000000000005,410.70000000000005,410.70000000000005,410.70000000000005,410.70000000000005,410.70000000000005,410.70000000000005,413.05],
-"..upper..":[1860.0500000000002,1860.0500000000002,1860.0500000000002,1860.0500000000002,1860.0500000000002,1860.0500000000002,1389.0,1389.0,1389.0,1498.5,1498.5,1498.5,1498.5,1498.5,1498.5,1498.5,1631.15,1631.15,1631.15,1631.15,1631.15,1631.15,1631.15,1631.15,1631.15,1631.15,1631.15,1776.1],
-"..ymin..":[162.75,162.75,162.75,162.75,162.75,162.75,103.50000000000001,103.50000000000001,103.50000000000001,138.7,138.7,138.7,138.7,138.7,138.7,138.7,89.05,89.05,89.05,89.05,89.05,89.05,89.05,89.05,89.05,89.05,89.05,228.8],
-"..ymax..":[3940.2000000000003,3940.2000000000003,3940.2000000000003,3940.2000000000003,3940.2000000000003,3940.2000000000003,2936.1000000000004,2936.1000000000004,2936.1000000000004,3086.4,3086.4,3086.4,3086.4,3086.4,3086.4,3086.4,3393.0,3393.0,3393.0,3393.0,3393.0,3393.0,3393.0,3393.0,3393.0,3393.0,3393.0,3313.0500000000006],
-"season":["Winter","Winter","Winter","Winter","Winter","Winter","Spring","Spring","Spring","Summer","Summer","Summer","Summer","Summer","Summer","Summer","Fall","Fall","Fall","Fall","Fall","Fall","Fall","Fall","Fall","Fall","Fall","Unknown"],
-"total_weather_delays":[4502.25,4066.9000000000005,4522.400000000001,4768.7,4735.250000000001,5363.6,3130.3,3983.1000000000004,3387.8999999999996,3647.9000000000005,3457.3,4720.95,4238.15,3289.4,3207.9000000000005,3942.1,3634.600000000001,4131.25,4795.400000000001,4832.25,3462.6500000000005,5457.55,4098.75,3595.350000000001,4759.85,4385.700000000001,4442.8,5037.950000000001]
+"..middle..":[0.9126000000000001,0.9126000000000001,0.9126000000000001,0.9126000000000001,0.9126000000000001,0.6564,0.6564,0.6564,0.6564,0.6564,0.6564,0.6564,0.726,0.726,0.726,0.726,0.7971,0.7971,0.7971,0.7971,0.7971,0.7971,0.7971,0.7971,0.6055750000000001],
+"..lower..":[0.44135,0.44135,0.44135,0.44135,0.44135,0.33645,0.33645,0.33645,0.33645,0.33645,0.33645,0.33645,0.3542,0.3542,0.3542,0.3542,0.37557500000000005,0.37557500000000005,0.37557500000000005,0.37557500000000005,0.37557500000000005,0.37557500000000005,0.37557500000000005,0.37557500000000005,0.41305000000000003],
+"..upper..":[1.59725,1.59725,1.59725,1.59725,1.59725,1.2309,1.2309,1.2309,1.2309,1.2309,1.2309,1.2309,1.3389000000000002,1.3389000000000002,1.3389000000000002,1.3389000000000002,1.462625,1.462625,1.462625,1.462625,1.462625,1.462625,1.462625,1.462625,1.649175],
+"..ymin..":[0.16275,0.16275,0.16275,0.16275,0.16275,0.10350000000000001,0.10350000000000001,0.10350000000000001,0.10350000000000001,0.10350000000000001,0.10350000000000001,0.10350000000000001,0.1387,0.1387,0.1387,0.1387,0.08904999999999999,0.08904999999999999,0.08904999999999999,0.08904999999999999,0.08904999999999999,0.08904999999999999,0.08904999999999999,0.08904999999999999,0.2288],
+"..ymax..":[3.2257,3.2257,3.2257,3.2257,3.2257,2.434,2.434,2.434,2.434,2.434,2.434,2.434,2.7343,2.7343,2.7343,2.7343,3.02335,3.02335,3.02335,3.02335,3.02335,3.02335,3.02335,3.02335,2.97375],
+"season":["Winter","Winter","Winter","Winter","Winter","Spring","Spring","Spring","Spring","Spring","Spring","Spring","Summer","Summer","Summer","Summer","Fall","Fall","Fall","Fall","Fall","Fall","Fall","Fall","Unknown"],
+"total_weather_delays":[4.50225,4.5224,5.3636,3.9402000000000004,3.8055999999999996,2.9155,3.1303,3.9831000000000003,2.8731,3.3878999999999997,2.5793,2.8751,4.23815,2.83265,3.2079000000000004,3.9421,3.6346000000000007,3.4626500000000004,3.14565,3.5953500000000007,4.75985,3.1301,3.2392000000000003,4.4428,5.03795]
 }
 }],
 "metainfo_list":[],
-"spec_id":"1"
+"spec_id":"2"
 };
            fig = LetsPlot.buildPlotFromProcessedSpecs(plotSpec, containerDiv, sizing);
        } else {

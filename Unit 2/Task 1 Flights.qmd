@@ -50,10 +50,14 @@ df = pl.read_json(io.BytesIO(response.content))
 
 1. __Create a new 'season' column.__ Define 'season' as:
     1. Winter for January, Febuary (note the mispelling), March
-    1. Spring for April, May, June
-    1. Summer for  July, August, September
-    1. Fall for October, November, December
-    1. All other rows can be assigned a value of 'Unknown' 
+    2. Spring for April, May, June
+    3. Summer for  July, August, September
+    4. Fall for October, November, December
+    5. All other rows can be assigned a value of 'Unknown' 
+
+This chart includes the new 'season' column that is created based on the month in the same row. All flights in January, Febuary, and March are labeled as Winter in their row while April, May, and June are labeled as Spring. July, August, and September are labeled as Summer and, finally, October, November, and December are labeled as Fall.
+
+If a row does not have a month that matches these four seasons, it is labeled as Unknown. (This includes the correct spelling of February, which is not be included with the Winter seasons.)
 
 ```{python}
 # Include and execute your code here
@@ -75,6 +79,7 @@ df = (df.with_columns(pl.when(pl.col("month").is_in(["January", "Febuary", "Marc
     .then(pl.lit("Fall"))
     .otherwise(pl.lit("Unknown"))
     .alias("season"))
+    .select("month", "season")
 )
 
 df
@@ -83,6 +88,8 @@ df
 ## QUESTION 2
 
 1. __Divide all the columns by 1000 whose name starts with num_of.__ Be sure to first filter out rows that contain problematic values for the columns like -999 or 1500+.
+
+This chart shows the columns that start with 'num_of' after the data within the dataframe has been cleaned and they have all been divided by 1000.
 
 ```{python}
 # Include and execute your code here
@@ -94,7 +101,13 @@ from lets_plot import *
 
 df = pl.read_json("flights.json")
 
-df = (df.with_columns(pl.col("num_of_flights_total").cast(pl.Int64, strict=False))
+flight_counts = pl.col("^num_of.*$")
+
+clean_flights = df.filter(
+    pl.all_horizontal(flight_counts.cast(pl.String).str.contains(r"^[0-9]+$"))
+)
+
+df = (clean_flights.with_columns(pl.col("num_of_flights_total").cast(pl.Int64, strict=False))
         .with_columns(pl.col("num_of_delays_carrier").cast(pl.Int64, strict=False))
         .with_columns(pl.col("num_of_delays_late_aircraft").cast(pl.Int64, strict=False))
         .with_columns(pl.col("num_of_delays_nas").cast(pl.Int64, strict=False))
@@ -108,6 +121,7 @@ df = (df.with_columns(pl.col("num_of_flights_total").cast(pl.Int64, strict=False
         .with_columns(pl.col("num_of_delays_security") / 1000)
         .with_columns(pl.col("num_of_delays_weather") / 1000)
         .with_columns(pl.col("num_of_delays_total") / 1000)
+        .select("num_of_flights_total", "num_of_delays_carrier", "num_of_delays_late_aircraft", "num_of_delays_nas", "num_of_delays_security", "num_of_delays_weather", "num_of_delays_total")
 )
 
 df
@@ -121,6 +135,8 @@ df
     a. 30% of all delayed flights in the "late_aircraft" category are due to weather  
     a. From April through August, 40% of delayed flights in the NAS category are due to weather. The rest of the months, the proportion rises to 65%  
 
+This table shows the first five rows of the dataset for calculating weather delays that include delays that may have been listed at late_aircraft or nas but were actually due to less severe weather. The sum of the 3 columns give the true total of all weather related delays during that month.
+
 ```{python}
 # Include and execute your code here
 import polars as pl
@@ -131,8 +147,14 @@ from lets_plot import *
 
 df = pl.read_json("flights.json")
 
-# These are the columns I made in the previous question.
-df = (df.with_columns(pl.col("num_of_flights_total").cast(pl.Int64, strict=False))
+# Clean the data just as before.
+flight_counts = pl.col("^num_of.*$")
+
+clean_flights = df.filter(
+    pl.all_horizontal(flight_counts.cast(pl.String).str.contains(r"^[0-9]+$"))
+)
+
+df = (clean_flights.with_columns(pl.col("num_of_flights_total").cast(pl.Int64, strict=False))
         .with_columns(pl.col("num_of_delays_carrier").cast(pl.Int64, strict=False))
         .with_columns(pl.col("num_of_delays_late_aircraft").cast(pl.Int64, strict=False))
         .with_columns(pl.col("num_of_delays_nas").cast(pl.Int64, strict=False))
@@ -150,8 +172,8 @@ df = (df.with_columns(pl.col("num_of_flights_total").cast(pl.Int64, strict=False
 
 df = (df.with_columns(((pl.col("num_of_delays_weather") + 
                         pl.col("num_of_delays_late_aircraft").mul(.30) + 
-                        pl.when((pl.col("month").is_in(["April", "May", "June", "July", "August"]))).then(pl.col("num_of_delays_nas").mul(.40)).otherwise(pl.col("num_of_delays_nas").mul(.65))) * 
-                        1000).alias("total_weather_delays"))
+                        pl.when((pl.col("month").is_in(["April", "May", "June", "July", "August"]))).then(pl.col("num_of_delays_nas").mul(.40)).otherwise(pl.col("num_of_delays_nas").mul(.65)))).alias("total_weather_delays"))
+        .select("month", "num_of_delays_weather", "num_of_delays_late_aircraft", "num_of_delays_nas", "total_weather_delays")
 )
 
 df.head(5)
@@ -171,8 +193,7 @@ import io
 import numpy as np
 from lets_plot import *
 
-df = pl.read_json("flights.json")
-
+df = clean_flights
 
 # These are the columns I made in the previous question.
 df = (df.with_columns(pl.when(pl.col("month").is_in(["January", "Febuary", "March"])).then(pl.lit("Winter"))
@@ -197,14 +218,15 @@ df = (df.with_columns(pl.when(pl.col("month").is_in(["January", "Febuary", "Marc
         .with_columns(pl.col("num_of_delays_total") / 1000)
         .with_columns(((pl.col("num_of_delays_weather") + 
                         pl.col("num_of_delays_late_aircraft").mul(.30) + 
-                        pl.when((pl.col("month").is_in(["April", "May", "June", "July", "August"]))).then(pl.col("num_of_delays_nas").mul(.40)).otherwise(pl.col("num_of_delays_nas").mul(.65))) * 
-                        1000).alias("total_weather_delays"))
+                        pl.when((pl.col("month").is_in(["April", "May", "June", "July", "August"]))).then(pl.col("num_of_delays_nas").mul(.40)).otherwise(pl.col("num_of_delays_nas").mul(.65)))).alias("total_weather_delays"))
 )
+
+LetsPlot.setup_html(isolated_frame=True)
 
 (ggplot(df, aes(x="season", y="total_weather_delays", fill="season")) +
 geom_boxplot() +
 labs(title="Distribution of Flights Delayed by Weather for Each Season",
      x="Season",
-     y="Total Weather Delays") +
+     y="Total Weather Delays (thousands)") +
 theme_minimal())
 ```

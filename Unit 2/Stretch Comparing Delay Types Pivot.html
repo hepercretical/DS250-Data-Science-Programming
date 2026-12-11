@@ -2260,136 +2260,228 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#stretch-question-2" id="toc-stretch-question-2">Stretch Question 2</a></li>
   </ul>
 </nav>
-<div id="da9c6abc" class="cell" data-execution_count="1">
+<div id="7c33b5a8" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests <span class="co">#new for reading in JSON</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io       <span class="co">#new for reading in JSON</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> lets_plot <span class="im">import</span> <span class="op">*</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> lets_plot <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="07ae5b5d" class="cell" data-execution_count="2">
+<div id="df9514f9" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">&quot;https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json&quot;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(url)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_json(io.BytesIO(response.content))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_json(<span class="st">&quot;flights_missing.json&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="stretch-question-1" class="level2">
 <h2 class="anchored" data-anchor-id="stretch-question-1">Stretch Question 1</h2>
 <p><strong>Which delay is the worst delay? Keep working with the cleaned dataset you created in the previous task. Compare the proportion of flights delayed due to Carrier, to Security, and to Late Aircraft. Show this comparison in a Chart and a Table. Describe your results.</strong></p>
-<p>According to the proportions of the chart, Delays due to late aircraft are consistantly the highest when it comes to how many delays it is responsible for each year.</p>
-<div id="6ce3e096" class="cell" data-execution_count="3">
+<p>This chart shows the % of all flights that year that were delayed based on one of 3 categories. The highest year for Late Aircraft delays was 2014 with 8.26% of all flights. The highest year for Carrier delays was in also in 2014 with 4.74% of all flights. And finally the highest year for Security delays was in in 2006 with 0.06% of all flights.</p>
+<div id="5b4e28a1" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests <span class="co">#new for reading in JSON</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io       <span class="co">#new for reading in JSON</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> lets_plot <span class="im">import</span> <span class="op">*</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">&quot;https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json&quot;</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(url)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_json(io.BytesIO(response.content))</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>df_empty_to_null <span class="op">=</span> (df</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.String) <span class="op">==</span> <span class="st">&quot;&quot;</span> )</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.String))</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.String) <span class="op">==</span> <span class="st">&quot;n/a&quot;</span>)</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.String))</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.String) <span class="op">==</span> <span class="st">&quot;1500+&quot;</span>)</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.String))</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.Int64) <span class="op">&lt;</span> <span class="dv">0</span>)</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.Int64))</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.Float64) <span class="op">&lt;</span> <span class="dv">0</span>)</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.Float64))</span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>df_null_to_missing <span class="op">=</span> (df_empty_to_null</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  .fill_null(pl.lit(<span class="st">&quot;missing&quot;</span>))</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  .<span class="bu">filter</span>(pl.col(<span class="st">&quot;year&quot;</span>) <span class="op">!=</span> <span class="st">&quot;missing&quot;</span>)</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>df_fixed_data <span class="op">=</span> (df_null_to_missing</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Every column with &quot;minutes_delayed&quot; gets missing data changed to the median of the entire column.</span></span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>)</span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">str</span>.replace_all(<span class="st">&quot;missing&quot;</span>, </span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().mean()))</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>)</span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">str</span>.replace_all(<span class="st">&quot;missing&quot;</span>, </span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().mean()))</span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>)</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">str</span>.replace_all(<span class="st">&quot;missing&quot;</span>, </span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().mean()))</span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> lets_plot <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>df_empty_to_null <span class="op">=</span> (df</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.String) <span class="op">==</span> <span class="st">&quot;&quot;</span> )</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.String))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.String) <span class="op">==</span> <span class="st">&quot;n/a&quot;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.String))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.String) <span class="op">==</span> <span class="st">&quot;1500+&quot;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.String))</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.Int64) <span class="op">&lt;</span> <span class="dv">0</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.Int64))</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.Float64) <span class="op">&lt;</span> <span class="dv">0</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.Float64))</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>minutes_delayed <span class="op">=</span> pl.col(<span class="st">&quot;^minutes_delayed.*$&quot;</span>).cast(pl.Float64)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>flight_counts <span class="op">=</span> pl.col(<span class="st">&quot;^num_of.*$&quot;</span>).cast(pl.Float64)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>df_fixed_data <span class="op">=</span> df_empty_to_null.with_columns(</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>  minutes_delayed.fill_null(minutes_delayed.median()),</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>  flight_counts.fill_null(flight_counts.mean()),</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>delay_columns <span class="op">=</span> {</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;num_of_delays_carrier&quot;</span>: <span class="st">&quot;Carrier&quot;</span>,</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;num_of_delays_security&quot;</span>: <span class="st">&quot;Security&quot;</span>,</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;num_of_delays_late_aircraft&quot;</span>: <span class="st">&quot;Late Aircraft&quot;</span>,</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> delay_proportions(data, group, denominator):</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> (</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    data.<span class="bu">filter</span>(pl.col(group).is_not_null())</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    .group_by(group)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    .agg(pl.col(denominator, <span class="op">*</span>delay_columns).<span class="bu">sum</span>())</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    .select(</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>      group,</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>      <span class="op">*</span>[</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>        (pl.col(column) <span class="op">/</span> pl.col(denominator)).alias(label)</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> column, label <span class="kw">in</span> delay_columns.items()</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>      ],</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    .sort(group)</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>df_sorted_data <span class="op">=</span> (df_fixed_data</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;year&quot;</span>).cast(pl.Int64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls())</span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>  .group_by(<span class="st">&quot;year&quot;</span>)</span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>      pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().<span class="bu">sum</span>(),</span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>      pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().<span class="bu">sum</span>(),</span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>      pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().<span class="bu">sum</span>())</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>df_structure <span class="op">=</span> (df_sorted_data</span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>  .unpivot(index <span class="op">=</span> <span class="st">&quot;year&quot;</span>,</span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>  on<span class="op">=</span>[<span class="st">&quot;num_of_delays_carrier&quot;</span>, <span class="st">&quot;num_of_delays_late_aircraft&quot;</span>, <span class="st">&quot;num_of_delays_security&quot;</span>],</span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>  variable_name <span class="op">=</span> <span class="st">&quot;category&quot;</span>,</span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>  value_name <span class="op">=</span> <span class="st">&quot;total&quot;</span>)</span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>df_structure <span class="op">=</span> df_structure.with_columns(</span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>    (</span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>        pl.col(<span class="st">&quot;total&quot;</span>) <span class="op">/</span></span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>        pl.col(<span class="st">&quot;total&quot;</span>).<span class="bu">sum</span>().over(<span class="st">&quot;year&quot;</span>)</span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    ).alias(<span class="st">&quot;proportion&quot;</span>)</span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>(ggplot(df_structure, aes(x <span class="op">=</span> <span class="st">&quot;year&quot;</span>, y <span class="op">=</span> <span class="st">&quot;proportion&quot;</span>, fill <span class="op">=</span> <span class="st">&quot;category&quot;</span>)) <span class="op">+</span></span>
-<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>  geom_bar(</span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>    stat <span class="op">=</span> <span class="st">&quot;identity&quot;</span>,</span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>    position <span class="op">=</span> <span class="st">&quot;stack&quot;</span>,</span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>  ) <span class="op">+</span></span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>  scale_y_continuous(<span class="bu">format</span><span class="op">=</span><span class="st">&quot;.0%&quot;</span>) <span class="op">+</span></span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>  scale_x_continuous(<span class="bu">format</span><span class="op">=</span><span class="st">&quot;d&quot;</span>) <span class="op">+</span></span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>  theme_minimal() <span class="op">+</span></span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>  ggtitle(<span class="st">&quot;Comparing Proportions of Delays&quot;</span>) <span class="op">+</span></span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>  labs(y <span class="op">=</span> <span class="st">&quot;Total&quot;</span>,</span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>  x <span class="op">=</span> <span class="st">&quot;Year&quot;</span>)</span>
-<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>annual_delays <span class="op">=</span> delay_proportions(df_fixed_data, <span class="st">&quot;year&quot;</span>, <span class="st">&quot;num_of_flights_total&quot;</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>overall_delays <span class="op">=</span> delay_proportions(</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>  df_fixed_data.with_columns(pl.lit(<span class="st">&quot;Overall&quot;</span>).alias(<span class="st">&quot;Year&quot;</span>)),</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Year&quot;</span>,</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;num_of_flights_total&quot;</span>,</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>comparison_table <span class="op">=</span> pl.concat([</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>  annual_delays.with_columns(pl.col(<span class="st">&quot;year&quot;</span>).cast(pl.String).alias(<span class="st">&quot;year&quot;</span>)).rename({<span class="st">&quot;year&quot;</span>: <span class="st">&quot;Year&quot;</span>}),</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>  overall_delays,</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>]).with_columns(</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>  pl.<span class="bu">format</span>(<span class="st">&quot;</span><span class="sc">{}</span><span class="st">%&quot;</span>, (pl.col(<span class="bu">list</span>(delay_columns.values())) <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pl.Config(tbl_rows<span class="op">=-</span><span class="dv">1</span>):</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>  display(comparison_table)</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>annual_plot_data <span class="op">=</span> annual_delays.unpivot(</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>  index<span class="op">=</span><span class="st">&quot;year&quot;</span>, variable_name<span class="op">=</span><span class="st">&quot;category&quot;</span>, value_name<span class="op">=</span><span class="st">&quot;proportion&quot;</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>(ggplot(annual_plot_data, aes(x<span class="op">=</span><span class="st">&quot;year&quot;</span>, y<span class="op">=</span><span class="st">&quot;proportion&quot;</span>, fill<span class="op">=</span><span class="st">&quot;category&quot;</span>)) <span class="op">+</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>  geom_bar(</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    stat<span class="op">=</span><span class="st">&quot;identity&quot;</span>, position<span class="op">=</span><span class="st">&quot;dodge&quot;</span>,</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    tooltips<span class="op">=</span>layer_tooltips().title(<span class="st">&quot;@category&quot;</span>).<span class="bu">format</span>(<span class="st">&quot;@proportion&quot;</span>, <span class="st">&quot;.2%&quot;</span>).line(<span class="st">&quot;@proportion&quot;</span>),</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>  ) <span class="op">+</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>  scale_y_continuous(<span class="bu">format</span><span class="op">=</span><span class="st">&quot;.0%&quot;</span>) <span class="op">+</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>  scale_x_continuous(breaks<span class="op">=</span>annual_delays[<span class="st">&quot;year&quot;</span>].to_list(), <span class="bu">format</span><span class="op">=</span><span class="st">&quot;d&quot;</span>) <span class="op">+</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>  theme_minimal() <span class="op">+</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>  labs(title<span class="op">=</span><span class="st">&quot;Share of All Flights Delayed by Cause and Year&quot;</span>,</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>       y<span class="op">=</span><span class="st">&quot;Share of all flights&quot;</span>, x<span class="op">=</span><span class="st">&quot;Year&quot;</span>, fill<span class="op">=</span><span class="st">&quot;Delay cause&quot;</span>)</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div class="cell-output cell-output-display">
+<div><style>
+.dataframe > thead > tr,
+.dataframe > tbody > tr {
+text-align: right;
+white-space: pre-wrap;
+}
+</style>
+<small>shape: (12, 4)</small>
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th">Carrier</th>
+<th data-quarto-table-cell-role="th">Security</th>
+<th data-quarto-table-cell-role="th">Late Aircraft</th>
+</tr>
+<tr class="even">
+<td>str</td>
+<td>str</td>
+<td>str</td>
+<td>str</td>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>&quot;2005&quot;</td>
+<td>&quot;4.36%&quot;</td>
+<td>&quot;0.04%&quot;</td>
+<td>&quot;4.95%&quot;</td>
+</tr>
+<tr class="even">
+<td>&quot;2006&quot;</td>
+<td>&quot;4.62%&quot;</td>
+<td>&quot;0.06%&quot;</td>
+<td>&quot;6.62%&quot;</td>
+</tr>
+<tr class="odd">
+<td>&quot;2007&quot;</td>
+<td>&quot;4.4%&quot;</td>
+<td>&quot;0.05%&quot;</td>
+<td>&quot;7.0%&quot;</td>
+</tr>
+<tr class="even">
+<td>&quot;2008&quot;</td>
+<td>&quot;4.41%&quot;</td>
+<td>&quot;0.04%&quot;</td>
+<td>&quot;6.59%&quot;</td>
+</tr>
+<tr class="odd">
+<td>&quot;2009&quot;</td>
+<td>&quot;3.86%&quot;</td>
+<td>&quot;0.02%&quot;</td>
+<td>&quot;6.63%&quot;</td>
+</tr>
+<tr class="even">
+<td>&quot;2010&quot;</td>
+<td>&quot;3.63%&quot;</td>
+<td>&quot;0.03%&quot;</td>
+<td>&quot;6.59%&quot;</td>
+</tr>
+<tr class="odd">
+<td>&quot;2011&quot;</td>
+<td>&quot;3.84%&quot;</td>
+<td>&quot;0.02%&quot;</td>
+<td>&quot;7.23%&quot;</td>
+</tr>
+<tr class="even">
+<td>&quot;2012&quot;</td>
+<td>&quot;4.0%&quot;</td>
+<td>&quot;0.02%&quot;</td>
+<td>&quot;6.53%&quot;</td>
+</tr>
+<tr class="odd">
+<td>&quot;2013&quot;</td>
+<td>&quot;4.2%&quot;</td>
+<td>&quot;0.03%&quot;</td>
+<td>&quot;7.64%&quot;</td>
+</tr>
+<tr class="even">
+<td>&quot;2014&quot;</td>
+<td>&quot;4.74%&quot;</td>
+<td>&quot;0.02%&quot;</td>
+<td>&quot;8.26%&quot;</td>
+</tr>
+<tr class="odd">
+<td>&quot;2015&quot;</td>
+<td>&quot;4.42%&quot;</td>
+<td>&quot;0.02%&quot;</td>
+<td>&quot;6.38%&quot;</td>
+</tr>
+<tr class="even">
+<td>&quot;Overall&quot;</td>
+<td>&quot;4.16%&quot;</td>
+<td>&quot;0.03%&quot;</td>
+<td>&quot;6.68%&quot;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 
    
@@ -2400,7 +2492,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="scEPiu"></div>
+          <div id="l7xcM2"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2425,16 +2517,16 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("scEPiu");
+   const containerDiv = document.getElementById("l7xcM2");
    let fig = null;
    
    function renderPlot() {
        if (fig === null) {
            const plotSpec = {
 "data":{
-"year":[2005.0,2013.0,2015.0,2008.0,2011.0,2007.0,2010.0,2006.0,2009.0,2012.0,2014.0,2005.0,2013.0,2015.0,2008.0,2011.0,2007.0,2010.0,2006.0,2009.0,2012.0,2014.0,2005.0,2013.0,2015.0,2008.0,2011.0,2007.0,2010.0,2006.0,2009.0,2012.0,2014.0],
-"category":["num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security"],
-"proportion":[0.4663122383451882,0.3540176228021401,0.4087097200167767,0.39966774476475697,0.3463916251799819,0.3835710941198865,0.35366758449617025,0.4084040913674586,0.36685741326127086,0.3789529114456962,0.3639501260747478,0.5297343321890412,0.6436966979647276,0.5894360134440391,0.597151385776548,0.651497788308591,0.6116509153966051,0.6434203595194781,0.5858452507787333,0.6307644104773039,0.6187520624757359,0.6346474626197561,0.003953429465770476,0.002285679233132205,0.0018542665391843038,0.0031808694586951194,0.002110586511427143,0.004777990483508477,0.002912055984351539,0.005750657853808147,0.0023781762614252942,0.0022950260785679316,0.0014024113054960134]
+"year":[2005.0,2006.0,2007.0,2008.0,2009.0,2010.0,2011.0,2012.0,2013.0,2014.0,2015.0,2005.0,2006.0,2007.0,2008.0,2009.0,2010.0,2011.0,2012.0,2013.0,2014.0,2015.0,2005.0,2006.0,2007.0,2008.0,2009.0,2010.0,2011.0,2012.0,2013.0,2014.0,2015.0],
+"category":["Carrier","Carrier","Carrier","Carrier","Carrier","Carrier","Carrier","Carrier","Carrier","Carrier","Carrier","Security","Security","Security","Security","Security","Security","Security","Security","Security","Security","Security","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft"],
+"proportion":[0.043550350004100485,0.046192369697031034,0.04395389351188529,0.04410249053743496,0.03856010465994857,0.036257870452221265,0.03843551305342824,0.040010384666826174,0.042026322820648665,0.047377848195365425,0.04422999728087399,3.6886114846516004E-4,6.491926795532108E-4,5.459878241237591E-4,3.507554164020617E-4,2.498858476014366E-4,2.983808542596991E-4,2.3411123980383942E-4,2.4223436365720399E-4,2.7116725248280105E-4,1.825349872306998E-4,2.0060547828087472E-4,0.049521590362839804,0.0662285856821648,0.07003955789340516,0.0659462483989214,0.06627729908231315,0.06594225008252198,0.07226567313142265,0.06530775990524586,0.07639659684686749,0.0826044157169143,0.06376866048876093]
 },
 "mapping":{
 "x":"year",
@@ -2450,9 +2542,6 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 "column":"category"
 },{
 "type":"float",
-"column":"total"
-},{
-"type":"float",
 "column":"proportion"
 }]
 },
@@ -2460,14 +2549,17 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 "name":"minimal"
 },
 "ggtitle":{
-"text":"Comparing Proportions of Delays"
+"text":"Share of All Flights Delayed by Cause and Year"
 },
 "guides":{
 "y":{
-"title":"Total"
+"title":"Share of all flights"
 },
 "x":{
 "title":"Year"
+},
+"fill":{
+"title":"Delay cause"
 }
 },
 "kind":"plot",
@@ -2476,6 +2568,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 "format":".0%"
 },{
 "aesthetic":"x",
+"breaks":[2005.0,2006.0,2007.0,2008.0,2009.0,2010.0,2011.0,2012.0,2013.0,2014.0,2015.0],
 "format":"d"
 }],
 "layers":[{
@@ -2483,7 +2576,15 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 "stat":"identity",
 "mapping":{
 },
-"position":"stack",
+"position":"dodge",
+"tooltips":{
+"formats":[{
+"field":"@proportion",
+"format":".2%"
+}],
+"lines":["@proportion"],
+"title":"@category"
+},
 "data_meta":{
 },
 "data":{
@@ -2541,111 +2642,31 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <section id="stretch-question-2" class="level2">
 <h2 class="anchored" data-anchor-id="stretch-question-2">Stretch Question 2</h2>
 <p><strong>Create another chart that shows the proportion of delays for each reason (Carrier, Security, and Late Aircraft) across all 7 airports. Describe your results.</strong></p>
-<p>Across the 7 airports, late aircraft is still the highest % among the 3 delay reasons with the Chicago O’Hare International Airport having the highest proportion at 67%. The airport with the highest proportion of delays due to carrier is the San Diego International Airport with 45%.</p>
-<div id="a6624b97" class="cell" data-execution_count="4">
+<p>For each year, I divided the number of flights delayed by each cause by the total number of flights that year. At each airport, Late Aircraft was always the highest proportion of delays. The highest % of delays due to Late Aircraft at SAN which was 40.31%. The highest % of delays due to Carrier was also at SAN which was 32.62%. Security had the highest % of delays at SLC which was 0.42%</p>
+<div id="d62d1e92" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests <span class="co">#new for reading in JSON</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io       <span class="co">#new for reading in JSON</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> lets_plot <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> lets_plot <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">&quot;https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json&quot;</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(url)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pl.read_json(io.BytesIO(response.content))</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>df_empty_to_null <span class="op">=</span> (df</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.String) <span class="op">==</span> <span class="st">&quot;&quot;</span> )</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.String))</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.String) <span class="op">==</span> <span class="st">&quot;n/a&quot;</span>)</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.String))</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.String) <span class="op">==</span> <span class="st">&quot;1500+&quot;</span>)</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.String))</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.Int64) <span class="op">&lt;</span> <span class="dv">0</span>)</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.Int64))</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.when(pl.col(pl.Float64) <span class="op">&lt;</span> <span class="dv">0</span>)</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    .then(<span class="va">None</span>)</span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    .otherwise(pl.col(pl.Float64))</span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    .name.keep()</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>df_null_to_missing <span class="op">=</span> (df_empty_to_null</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>  .fill_null(pl.lit(<span class="st">&quot;missing&quot;</span>))</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>  .<span class="bu">filter</span>(pl.col(<span class="st">&quot;airport_code&quot;</span>) <span class="op">!=</span> <span class="st">&quot;missing&quot;</span>)</span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>df_fixed_data <span class="op">=</span> (df_null_to_missing</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Every column with &quot;minutes_delayed&quot; gets missing data changed to the median of the entire column.</span></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>)</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">str</span>.replace_all(<span class="st">&quot;missing&quot;</span>, </span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().mean()))</span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>)</span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">str</span>.replace_all(<span class="st">&quot;missing&quot;</span>, </span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().mean()))</span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>)</span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">str</span>.replace_all(<span class="st">&quot;missing&quot;</span>, </span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().mean()))</span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>  .with_columns(pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>df_sorted_data <span class="op">=</span> (df_fixed_data</span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>  .group_by(<span class="st">&quot;airport_code&quot;</span>)</span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>      pl.col(<span class="st">&quot;num_of_delays_carrier&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().<span class="bu">sum</span>(),</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>      pl.col(<span class="st">&quot;num_of_delays_late_aircraft&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().<span class="bu">sum</span>(),</span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>      pl.col(<span class="st">&quot;num_of_delays_security&quot;</span>).cast(pl.Float64, strict<span class="op">=</span><span class="va">False</span>).drop_nulls().<span class="bu">sum</span>())</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>df_structure <span class="op">=</span> (df_sorted_data</span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>  .unpivot(index <span class="op">=</span> <span class="st">&quot;airport_code&quot;</span>,</span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>  on<span class="op">=</span>[<span class="st">&quot;num_of_delays_carrier&quot;</span>, <span class="st">&quot;num_of_delays_late_aircraft&quot;</span>, <span class="st">&quot;num_of_delays_security&quot;</span>],</span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>  variable_name <span class="op">=</span> <span class="st">&quot;category&quot;</span>,</span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>  value_name <span class="op">=</span> <span class="st">&quot;total&quot;</span>)</span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>df_structure <span class="op">=</span> df_structure.with_columns(</span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>    (</span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>        pl.col(<span class="st">&quot;total&quot;</span>) <span class="op">/</span></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>        pl.col(<span class="st">&quot;total&quot;</span>).<span class="bu">sum</span>().over(<span class="st">&quot;airport_code&quot;</span>)</span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>    ).alias(<span class="st">&quot;proportion&quot;</span>)</span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>(ggplot(df_structure, aes(x <span class="op">=</span> <span class="st">&quot;airport_code&quot;</span>, y <span class="op">=</span> <span class="st">&quot;proportion&quot;</span>, fill <span class="op">=</span> <span class="st">&quot;category&quot;</span>)) <span class="op">+</span></span>
-<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>  geom_bar(</span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>    stat <span class="op">=</span> <span class="st">&quot;identity&quot;</span>,</span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>    position <span class="op">=</span> <span class="st">&quot;stack&quot;</span>,</span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>  ) <span class="op">+</span></span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>  scale_y_continuous(<span class="bu">format</span><span class="op">=</span><span class="st">&quot;.0%&quot;</span>) <span class="op">+</span></span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>  scale_x_continuous(<span class="bu">format</span><span class="op">=</span><span class="st">&quot;d&quot;</span>) <span class="op">+</span></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>  theme_minimal() <span class="op">+</span></span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>  ggtitle(<span class="st">&quot;Comparing Proportions of Delays&quot;</span>) <span class="op">+</span></span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>  labs(y <span class="op">=</span> <span class="st">&quot;Total&quot;</span>,</span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>  x <span class="op">=</span> <span class="st">&quot;Airports&quot;</span>)</span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>airport_delays <span class="op">=</span> delay_proportions(df_fixed_data, <span class="st">&quot;airport_code&quot;</span>, <span class="st">&quot;num_of_delays_total&quot;</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>airport_plot_data <span class="op">=</span> airport_delays.unpivot(</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  index<span class="op">=</span><span class="st">&quot;airport_code&quot;</span>, variable_name<span class="op">=</span><span class="st">&quot;category&quot;</span>, value_name<span class="op">=</span><span class="st">&quot;proportion&quot;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>(ggplot(airport_plot_data, aes(x<span class="op">=</span><span class="st">&quot;airport_code&quot;</span>, y<span class="op">=</span><span class="st">&quot;proportion&quot;</span>, fill<span class="op">=</span><span class="st">&quot;category&quot;</span>)) <span class="op">+</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  geom_bar(</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    stat<span class="op">=</span><span class="st">&quot;identity&quot;</span>, position<span class="op">=</span><span class="st">&quot;dodge&quot;</span>,</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    tooltips<span class="op">=</span>layer_tooltips().title(<span class="st">&quot;@category&quot;</span>).<span class="bu">format</span>(<span class="st">&quot;@proportion&quot;</span>, <span class="st">&quot;.2%&quot;</span>).line(<span class="st">&quot;@proportion&quot;</span>),</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="op">+</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  scale_y_continuous(<span class="bu">format</span><span class="op">=</span><span class="st">&quot;.0%&quot;</span>) <span class="op">+</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  theme_minimal() <span class="op">+</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  labs(title<span class="op">=</span><span class="st">&quot;Share of Delayed Flights by Cause and Airport&quot;</span>,</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>       y<span class="op">=</span><span class="st">&quot;Share of delayed flights&quot;</span>, x<span class="op">=</span><span class="st">&quot;Airport&quot;</span>, fill<span class="op">=</span><span class="st">&quot;Delay cause&quot;</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="4">
 
@@ -2657,7 +2678,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="PSndtM"></div>
+          <div id="6jycuI"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2682,16 +2703,16 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
        };
    }
    
-   const containerDiv = document.getElementById("PSndtM");
+   const containerDiv = document.getElementById("6jycuI");
    let fig = null;
    
    function renderPlot() {
        if (fig === null) {
            const plotSpec = {
 "data":{
-"airport_code":["DEN","SLC","IAD","SAN","SFO","ORD","ATL","DEN","SLC","IAD","SAN","SFO","ORD","ATL","DEN","SLC","IAD","SAN","SFO","ORD","ATL"],
-"category":["num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_carrier","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_late_aircraft","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security","num_of_delays_security"],
-"proportion":[0.3927026804631147,0.4443287341647417,0.42315052715513424,0.4455588398156308,0.4090087275894057,0.3314490039398828,0.3579779775187508,0.6039921585866248,0.5496730215129498,0.5744396208026934,0.5506196332893988,0.5876923950701426,0.6664245585835846,0.6397600692260564,0.003305160950260418,0.005998244322308436,0.0024098520421724106,0.0038215268949704025,0.003298877340451714,0.0021264374765325145,0.002261953255192786]
+"airport_code":["ATL","DEN","IAD","ORD","SAN","SFO","SLC","ATL","DEN","IAD","ORD","SAN","SFO","SLC","ATL","DEN","IAD","ORD","SAN","SFO","SLC"],
+"category":["Carrier","Carrier","Carrier","Carrier","Carrier","Carrier","Carrier","Security","Security","Security","Security","Security","Security","Security","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft","Late Aircraft"],
+"proportion":[0.14608240332427946,0.24979300665015977,0.2835035941757139,0.16171928409329944,0.3262110864947582,0.20304555408313832,0.3130449159052497,9.23049987644649E-4,0.0021023693809642725,0.0016145595279787733,0.0010375229440616255,0.002797889591850718,0.0016376725782652419,0.004225969974653928,0.26107105557507215,0.3841914628862437,0.38486469160132253,0.3251592288262784,0.40313021035561747,0.29175007753686527,0.387263599142133]
 },
 "mapping":{
 "x":"airport_code",
@@ -2707,9 +2728,6 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 "column":"category"
 },{
 "type":"float",
-"column":"total"
-},{
-"type":"float",
 "column":"proportion"
 }]
 },
@@ -2717,30 +2735,38 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 "name":"minimal"
 },
 "ggtitle":{
-"text":"Comparing Proportions of Delays"
+"text":"Share of Delayed Flights by Cause and Airport"
 },
 "guides":{
 "y":{
-"title":"Total"
+"title":"Share of delayed flights"
 },
 "x":{
-"title":"Airports"
+"title":"Airport"
+},
+"fill":{
+"title":"Delay cause"
 }
 },
 "kind":"plot",
 "scales":[{
 "aesthetic":"y",
 "format":".0%"
-},{
-"aesthetic":"x",
-"format":"d"
 }],
 "layers":[{
 "geom":"bar",
 "stat":"identity",
 "mapping":{
 },
-"position":"stack",
+"position":"dodge",
+"tooltips":{
+"formats":[{
+"field":"@proportion",
+"format":".2%"
+}],
+"lines":["@proportion"],
+"title":"@category"
+},
 "data_meta":{
 },
 "data":{

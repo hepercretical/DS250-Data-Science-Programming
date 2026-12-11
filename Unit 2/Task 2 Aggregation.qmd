@@ -115,7 +115,7 @@ df
 
 __Create a barplot showing the proportion of all flights that are delayed at each airport. Describe what you learn from this graph.__  
 
-From this graph you can easily see that on average, the SFO and ORD airports average the highest percentage of delayed flights per month. At the same time the ATL, DEN, IAD, and SAN airports typically average the same percentage of delayed flights. It is obvious that SLC averages the least percentage of delayed flights in a month with only a handful of outliers months ever reaching above 25%.
+The overall delay rate was highest at SFO (26.1%), followed by ORD (23.1%). SLC had the lowest rate at 14.6% with ATL, IAD, SAN, and DEN having simmilar rates between 19-20%.
 
 ```{python}
 # Include and execute your code here
@@ -135,15 +135,24 @@ df = (df
   .with_columns(pl.col("num_of_delays_total").cast(pl.Int64, strict=False))
 )
 
-df = (
-  df
-  .with_columns(((pl.col("num_of_delays_total") / pl.col("num_of_flights_total")) * 100).alias("percent_delayed"))
+airport_delays = (
+  df.group_by("airport_code")
+  .agg(
+    pl.col("num_of_delays_total").sum().alias("total_delayed"),
+    pl.col("num_of_flights_total").sum().alias("total_flights"),
+  )
+  .with_columns((pl.col("total_delayed") / pl.col("total_flights")).alias("proportion_delayed"))
+  .sort("proportion_delayed", descending=True)
 )
 
-(ggplot(df, aes(x="airport_code", y="percent_delayed", fill="airport_code")) +
-geom_boxplot() +
-labs(title="Percentage of Flights Delayed each month by Airport",
-  x="Airport",
-  y="Total Delays") +
-theme_minimal())
+(
+  ggplot(airport_delays, aes(x="airport_code", y="proportion_delayed")) +
+  geom_bar(stat="identity", fill="#2b6f91") +
+  scale_x_discrete(limits=airport_delays["airport_code"].to_list()) +
+  scale_y_continuous(format=".0%") +
+  labs(title="Overall Flight Delay Rate by Airport",
+       x="Airport",
+       y="Share of flights delayed") +
+  theme_minimal()
+)
 ```
