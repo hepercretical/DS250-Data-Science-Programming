@@ -2261,7 +2261,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-3" id="toc-question-3">QUESTION 3</a></li>
   </ul>
 </nav>
-<div id="f3035e85" class="cell" data-execution_count="1">
+<div id="0165a017" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2272,7 +2272,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="983ae314" class="cell" data-execution_count="2">
+<div id="8d0215ca" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html</span></span>
@@ -2286,8 +2286,8 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <section id="question-1" class="level2">
 <h2 class="anchored" data-anchor-id="question-1">QUESTION 1</h2>
 <p><strong>Write an SQL query that provides playerID, yearID, and batting average for players with at least 1 at bat that year. Sort the table from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.</strong></p>
-<p>The table shows the top three players, along with the year that they played and their batting average that year. Each player was at bat at least 1 time and the top 5 all had 100% batting average for that year. The other top 5 players are also listed in the table below.</p>
-<div id="5ed9a1b8" class="cell" data-execution_count="3">
+<p>The top five player-seasons all had a 100% batting average, with one hit in one at-bat each. Player ID breaks the tie alphabetically, so “abernte02” in 1960 appears first and “alberan01” in 2017 appears fifth.</p>
+<div id="dd173e44" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2301,20 +2301,18 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>con <span class="op">=</span> sqlite3.<span class="ex">connect</span>(sqlite_file)</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># The code below can serve as a template for all the rest of your queries. It is just missing the</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># SQL code. Put your SQL query in between the triple quotation marks to create the query. The records will be stored in &#39;results&#39;, which is a polars data frame</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="st">&quot;&quot;&quot;</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="st">  SELECT playerID, </span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="st">         yearID, </span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="st">         (CAST(H AS REAL) / AB) * 100 AS `BA`</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="st">  FROM battingpost</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="st">  WHERE AB &gt;= 1</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="st">  ORDER BY BA DESC</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="st">  LIMIT 5;</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;&quot;&quot;</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> pl.read_database(q, con)</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="st">  SELECT playerID,</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="st">         yearID,</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="st">         (CAST(SUM(H) AS REAL) / SUM(AB)) * 100 AS BA</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="st">  FROM batting</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="st">  GROUP BY playerID, yearID</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="st">  HAVING SUM(AB) &gt;= 1</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="st">  ORDER BY BA DESC, playerID ASC</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="st">  LIMIT 5;</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;&quot;&quot;</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> pl.read_database(q, con)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div><style>
@@ -2340,28 +2338,28 @@ white-space: pre-wrap;
 </thead>
 <tbody>
 <tr class="odd">
-<td>&quot;henriol01&quot;</td>
-<td>1912</td>
+<td>&quot;abernte02&quot;</td>
+<td>1960</td>
 <td>100.0</td>
 </tr>
 <tr class="even">
-<td>&quot;wilsoar01&quot;</td>
-<td>1912</td>
+<td>&quot;abramge01&quot;</td>
+<td>1923</td>
 <td>100.0</td>
 </tr>
 <tr class="odd">
-<td>&quot;wyckowe01&quot;</td>
-<td>1914</td>
+<td>&quot;acklefr01&quot;</td>
+<td>1964</td>
 <td>100.0</td>
 </tr>
 <tr class="even">
-<td>&quot;gainede01&quot;</td>
-<td>1916</td>
+<td>&quot;alanirj01&quot;</td>
+<td>2019</td>
 <td>100.0</td>
 </tr>
 <tr class="odd">
-<td>&quot;perripo01&quot;</td>
-<td>1917</td>
+<td>&quot;alberan01&quot;</td>
+<td>2017</td>
 <td>100.0</td>
 </tr>
 </tbody>
@@ -2373,8 +2371,8 @@ white-space: pre-wrap;
 <section id="question-2" class="level2">
 <h2 class="anchored" data-anchor-id="question-2">QUESTION 2</h2>
 <p><strong>Use the same query as above, but only include players with at least 10 at bats that year. Print the top 5 results.</strong></p>
-<p>Then including only players with at least 10 at bats that year, the highest batting average was in 1990 with a 75% batting average fom hatchibi01. The other top 5 players are also listed in the table below.</p>
-<div id="b5839846" class="cell" data-execution_count="4">
+<p>When only showing players with atleast 10 at-bats, “nymanny01” ranked first with a batting average of 64.3% in b1974. The top five other players are also shown in the table below.</p>
+<div id="ce226eb7" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2388,20 +2386,18 @@ white-space: pre-wrap;
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>con <span class="op">=</span> sqlite3.<span class="ex">connect</span>(sqlite_file)</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co"># The code below can serve as a template for all the rest of your queries. It is just missing the</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># SQL code. Put your SQL query in between the triple quotation marks to create the query. The records will be stored in &#39;results&#39;, which is a polars data frame</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="st">&quot;&quot;&quot;</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="st">  SELECT playerID, </span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="st">         yearID, </span></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="st">         (CAST(H AS REAL) / AB) * 100 AS `BA`</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="st">  FROM battingpost</span></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="st">  WHERE AB &gt;= 10</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="st">  ORDER BY BA DESC</span></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="st">  LIMIT 5;</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;&quot;&quot;</span></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> pl.read_database(q, con)</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="st">  SELECT playerID,</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="st">         yearID,</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="st">         (CAST(SUM(H) AS REAL) / SUM(AB)) * 100 AS BA</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="st">  FROM batting</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="st">  GROUP BY playerID, yearID</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="st">  HAVING SUM(AB) &gt;= 10</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="st">  ORDER BY BA DESC, playerID ASC</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="st">  LIMIT 5;</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;&quot;&quot;</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> pl.read_database(q, con)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div><style>
@@ -2427,29 +2423,29 @@ white-space: pre-wrap;
 </thead>
 <tbody>
 <tr class="odd">
-<td>&quot;hatchbi01&quot;</td>
-<td>1990</td>
-<td>75.0</td>
+<td>&quot;nymanny01&quot;</td>
+<td>1974</td>
+<td>64.285714</td>
 </tr>
 <tr class="even">
-<td>&quot;mcclell01&quot;</td>
-<td>1992</td>
-<td>72.727273</td>
-</tr>
-<tr class="odd">
-<td>&quot;ortizda01&quot;</td>
+<td>&quot;carsoma01&quot;</td>
 <td>2013</td>
-<td>68.75</td>
-</tr>
-<tr class="even">
-<td>&quot;clarkwi02&quot;</td>
-<td>1989</td>
-<td>65.0</td>
+<td>63.636364</td>
 </tr>
 <tr class="odd">
-<td>&quot;gracema01&quot;</td>
-<td>1989</td>
-<td>64.705882</td>
+<td>&quot;altizda01&quot;</td>
+<td>1910</td>
+<td>60.0</td>
+</tr>
+<tr class="even">
+<td>&quot;silvech01&quot;</td>
+<td>1948</td>
+<td>57.142857</td>
+</tr>
+<tr class="odd">
+<td>&quot;puccige01&quot;</td>
+<td>1930</td>
+<td>56.25</td>
 </tr>
 </tbody>
 </table>
@@ -2460,8 +2456,8 @@ white-space: pre-wrap;
 <section id="question-3" class="level2">
 <h2 class="anchored" data-anchor-id="question-3">QUESTION 3</h2>
 <p><strong>Now modify the SQL query to calculate the batting average for players over their entire careers (all years combined). Only include players with at least 100 at bats over their entire career, and print the top 5 results.</strong></p>
-<p>The person with the highest batting average over their entire career was molitpa01 with a batting average of 36.75%. The rest of the top 5 are also listed in the table.</p>
-<div id="468b6b6f" class="cell" data-execution_count="5">
+<p>Among players with at least 100 career at-bats, “cobbty01” ranked first with a batting average of 36.63%. “barnero01” ranked second at a 35.97% batting average. And thirdly, “hornsro01” had a batting average of 35.85%.</p>
+<div id="e23dbec2" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2475,20 +2471,17 @@ white-space: pre-wrap;
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>con <span class="op">=</span> sqlite3.<span class="ex">connect</span>(sqlite_file)</span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># The code below can serve as a template for all the rest of your queries. It is just missing the</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># SQL code. Put your SQL query in between the triple quotation marks to create the query. The records will be stored in &#39;results&#39;, which is a polars data frame</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="st">&quot;&quot;&quot;</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="st">  SELECT playerID,</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="st">         (CAST(SUM(H) AS REAL) / SUM(AB)) * 100 AS BA</span></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="st">  FROM battingpost</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="st">  GROUP BY playerID</span><span class="op">\</span></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="st">  HAVING SUM(AB) &gt;= 100</span></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="st">  ORDER BY BA DESC</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="st">  LIMIT 5;</span></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;&quot;&quot;</span></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> pl.read_database(q, con)</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="st">&quot;&quot;&quot;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="st">  SELECT playerID,</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="st">         (CAST(SUM(H) AS REAL) / SUM(AB)) * 100 AS BA</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="st">  FROM batting</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="st">  GROUP BY playerID</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="st">  HAVING SUM(AB) &gt;= 100</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="st">  ORDER BY BA DESC, playerID ASC</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="st">  LIMIT 5;</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;&quot;&quot;</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> pl.read_database(q, con)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div><style>
@@ -2512,24 +2505,24 @@ white-space: pre-wrap;
 </thead>
 <tbody>
 <tr class="odd">
-<td>&quot;molitpa01&quot;</td>
-<td>36.752137</td>
+<td>&quot;cobbty01&quot;</td>
+<td>36.629941</td>
 </tr>
 <tr class="even">
-<td>&quot;gehrilo01&quot;</td>
-<td>36.134454</td>
+<td>&quot;barnero01&quot;</td>
+<td>35.968214</td>
 </tr>
 <tr class="odd">
-<td>&quot;munsoth01&quot;</td>
-<td>35.658915</td>
+<td>&quot;hornsro01&quot;</td>
+<td>35.849749</td>
 </tr>
 <tr class="even">
-<td>&quot;sandopa01&quot;</td>
-<td>34.415584</td>
+<td>&quot;jacksjo01&quot;</td>
+<td>35.575186</td>
 </tr>
 <tr class="odd">
-<td>&quot;erstada01&quot;</td>
-<td>33.898305</td>
+<td>&quot;meyerle01&quot;</td>
+<td>35.550936</td>
 </tr>
 </tbody>
 </table>

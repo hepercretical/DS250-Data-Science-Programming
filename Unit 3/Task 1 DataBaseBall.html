@@ -2260,7 +2260,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-2" id="toc-question-2">QUESTION 2</a></li>
   </ul>
 </nav>
-<div id="39319cfb" class="cell" data-execution_count="1">
+<div id="3173d653" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2271,7 +2271,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="053cf532" class="cell" data-execution_count="2">
+<div id="976d647a" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html</span></span>
@@ -2282,7 +2282,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>con <span class="op">=</span> sqlite3.<span class="ex">connect</span>(sqlite_file)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="4406268a" class="cell" data-execution_count="3">
+<div id="c6a34ab0" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -2669,8 +2669,8 @@ white-space: pre-wrap;
 <section id="question-1" class="level2">
 <h2 class="anchored" data-anchor-id="question-1">QUESTION 1</h2>
 <p><strong>Use the provided code above to read in the batting table. Then, with Python Polars manipulate the ‘results’ dataframe to calculate the number of at bats and the batting average for each year a player played. Filter the data frame to only include players with at least 10 at bats that year. Sort the dataframe from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.</strong></p>
-<p>The table results in the 5 highest batting averages in a year for “aaronha01”. The table would continue down for each player sorted by their years with the highest batting averages first.</p>
-<div id="c6601c9a" class="cell" data-execution_count="4">
+<p>The table ranks player-seasons by batting average, with player ID in alphabetical order for ties. ‘nymanny01’ was first with a batting average of 64.28%.</p>
+<div id="dc918bac" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2691,13 +2691,12 @@ white-space: pre-wrap;
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>df_at_bats_and_average <span class="op">=</span> (results</span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  .group_by([<span class="st">&quot;playerID&quot;</span>, <span class="st">&quot;yearID&quot;</span>]).agg(pl.col(<span class="st">&quot;AB&quot;</span>).<span class="bu">sum</span>().alias(<span class="st">&quot;total_AB&quot;</span>), pl.col(<span class="st">&quot;H&quot;</span>).<span class="bu">sum</span>().alias(<span class="st">&quot;total_H&quot;</span>))</span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  .with_columns(((pl.col(<span class="st">&quot;total_H&quot;</span>) <span class="op">/</span> pl.col(<span class="st">&quot;total_AB&quot;</span>)) <span class="op">*</span> <span class="dv">100</span>).alias(<span class="st">&quot;BA&quot;</span>))</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  .<span class="bu">filter</span>(pl.col(<span class="st">&quot;total_AB&quot;</span>) <span class="op">&gt;</span> <span class="dv">10</span>)</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  .sort(pl.col(<span class="st">&quot;BA&quot;</span>), descending<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  .sort(pl.col(<span class="st">&quot;playerID&quot;</span>), descending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  .select(<span class="st">&quot;playerID&quot;</span>, <span class="st">&quot;yearID&quot;</span>, <span class="st">&quot;BA&quot;</span>)</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>df_at_bats_and_average.head(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  .<span class="bu">filter</span>(pl.col(<span class="st">&quot;total_AB&quot;</span>) <span class="op">&gt;=</span> <span class="dv">10</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  .sort([<span class="st">&quot;BA&quot;</span>, <span class="st">&quot;playerID&quot;</span>], descending<span class="op">=</span>[<span class="va">True</span>, <span class="va">False</span>])</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  .select(<span class="st">&quot;playerID&quot;</span>, <span class="st">&quot;yearID&quot;</span>, <span class="st">&quot;total_AB&quot;</span>, <span class="st">&quot;BA&quot;</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>df_at_bats_and_average.head(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div><style>
@@ -2707,45 +2706,52 @@ text-align: right;
 white-space: pre-wrap;
 }
 </style>
-<small>shape: (5, 3)</small>
+<small>shape: (5, 4)</small>
 <table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">playerID</th>
 <th data-quarto-table-cell-role="th">yearID</th>
+<th data-quarto-table-cell-role="th">total_AB</th>
 <th data-quarto-table-cell-role="th">BA</th>
 </tr>
 <tr class="even">
 <td>str</td>
+<td>i64</td>
 <td>i64</td>
 <td>f64</td>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>&quot;aaronha01&quot;</td>
-<td>1959</td>
-<td>35.4531</td>
+<td>&quot;nymanny01&quot;</td>
+<td>1974</td>
+<td>14</td>
+<td>64.285714</td>
 </tr>
 <tr class="even">
-<td>&quot;aaronha01&quot;</td>
-<td>1956</td>
-<td>32.840722</td>
+<td>&quot;carsoma01&quot;</td>
+<td>2013</td>
+<td>11</td>
+<td>63.636364</td>
 </tr>
 <tr class="odd">
-<td>&quot;aaronha01&quot;</td>
-<td>1964</td>
-<td>32.807018</td>
+<td>&quot;altizda01&quot;</td>
+<td>1910</td>
+<td>10</td>
+<td>60.0</td>
 </tr>
 <tr class="even">
-<td>&quot;aaronha01&quot;</td>
-<td>1971</td>
-<td>32.727273</td>
+<td>&quot;silvech01&quot;</td>
+<td>1948</td>
+<td>14</td>
+<td>57.142857</td>
 </tr>
 <tr class="odd">
-<td>&quot;aaronha01&quot;</td>
-<td>1961</td>
-<td>32.669983</td>
+<td>&quot;puccige01&quot;</td>
+<td>1930</td>
+<td>16</td>
+<td>56.25</td>
 </tr>
 </tbody>
 </table>
@@ -2756,8 +2762,8 @@ white-space: pre-wrap;
 <section id="question-2" class="level2">
 <h2 class="anchored" data-anchor-id="question-2">QUESTION 2</h2>
 <p><strong>Use the provided code above to read in the batting table. Then, with Python Polars manipulate the ‘results’ dataframe to calculate the batting average for each player over their entire career (all years combined). Only include players with at least 100 at bats over their entire career. Sort the dataframe from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.</strong></p>
-<p>The table shows the batting average of players in alphabetacle order and sorted by highest batting average. The first 5 entries include players who appear first in the alphabet along with their batting average.</p>
-<div id="2e17d6d4" class="cell" data-execution_count="5">
+<p>The table ranks players by career batting average after summing hits and at-bats across all seasons. Players with at least 100 career at-bats qualify, and player ID breaks ties alphabetically. ‘cobbty01’ was at the top with a batting average of 36.63%.</p>
+<div id="5ce6d67d" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2778,13 +2784,12 @@ white-space: pre-wrap;
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>df_at_bats_and_average <span class="op">=</span> (results</span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  .group_by(<span class="st">&quot;playerID&quot;</span>).agg(pl.col(<span class="st">&quot;AB&quot;</span>).<span class="bu">sum</span>().alias(<span class="st">&quot;total_AB&quot;</span>), pl.col(<span class="st">&quot;H&quot;</span>).<span class="bu">sum</span>().alias(<span class="st">&quot;total_H&quot;</span>))</span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  .with_columns(((pl.col(<span class="st">&quot;total_H&quot;</span>) <span class="op">/</span> pl.col(<span class="st">&quot;total_AB&quot;</span>)) <span class="op">*</span> <span class="dv">100</span>).alias(<span class="st">&quot;BA&quot;</span>))</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  .<span class="bu">filter</span>(pl.col(<span class="st">&quot;total_AB&quot;</span>) <span class="op">&gt;</span> <span class="dv">100</span>)</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  .sort(pl.col(<span class="st">&quot;BA&quot;</span>), descending<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  .sort(pl.col(<span class="st">&quot;playerID&quot;</span>), descending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  .select(<span class="st">&quot;playerID&quot;</span>, <span class="st">&quot;BA&quot;</span>)</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>df_at_bats_and_average.head(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  .<span class="bu">filter</span>(pl.col(<span class="st">&quot;total_AB&quot;</span>) <span class="op">&gt;=</span> <span class="dv">100</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  .sort([<span class="st">&quot;BA&quot;</span>, <span class="st">&quot;playerID&quot;</span>], descending<span class="op">=</span>[<span class="va">True</span>, <span class="va">False</span>])</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  .select(<span class="st">&quot;playerID&quot;</span>, <span class="st">&quot;BA&quot;</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>df_at_bats_and_average.head(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div><style>
@@ -2808,24 +2813,24 @@ white-space: pre-wrap;
 </thead>
 <tbody>
 <tr class="odd">
-<td>&quot;aaronha01&quot;</td>
-<td>30.499838</td>
+<td>&quot;cobbty01&quot;</td>
+<td>36.629941</td>
 </tr>
 <tr class="even">
-<td>&quot;aaronto01&quot;</td>
-<td>22.881356</td>
+<td>&quot;barnero01&quot;</td>
+<td>35.968214</td>
 </tr>
 <tr class="odd">
-<td>&quot;abbated01&quot;</td>
-<td>25.361367</td>
+<td>&quot;hornsro01&quot;</td>
+<td>35.849749</td>
 </tr>
 <tr class="even">
-<td>&quot;abbeybe01&quot;</td>
-<td>16.888889</td>
+<td>&quot;jacksjo01&quot;</td>
+<td>35.575186</td>
 </tr>
 <tr class="odd">
-<td>&quot;abbeych01&quot;</td>
-<td>28.075171</td>
+<td>&quot;meyerle01&quot;</td>
+<td>35.550936</td>
 </tr>
 </tbody>
 </table>

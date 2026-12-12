@@ -45,6 +45,8 @@ con = sqlite3.connect(sqlite_file)
 
 __Write an SQL query that pulls the tables you need into a polars dataframe using nothing more than SELECT and FROM statements. Then, use python polars to identify the top 10 players with the longest Major League Baseball careers. Include their: playerID, first_name, last_name, career_length__
 
+Career length is the time from a player's MLB debut to their final game, including any gaps between appearances. I divided the elapsed days by 365.25 and rounded up to a whole year. "altroni01" ranked first at 36 years, from his debut until his final game.
+
 
 ```{python}
 import polars as pl

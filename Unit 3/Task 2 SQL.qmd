@@ -49,7 +49,7 @@ con = sqlite3.connect(sqlite_file)
 
 __Write an SQL query that provides playerID, yearID, and batting average for players with at least 1 at bat that year. Sort the table from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.__
 
-The table shows the top three players, along with the year that they played and their batting average that year. Each player was at bat at least 1 time and the top 5 all had 100% batting average for that year. The other top 5 players are also listed in the table below.
+The top five player-seasons all had a 100% batting average, with one hit in one at-bat each. Player ID breaks the tie alphabetically, so "abernte02" in 1960 appears first and "alberan01" in 2017 appears fifth.
 
 ```{python}
 import polars as pl
@@ -63,16 +63,14 @@ sqlite_file = 'lahmansbaseballdb.sqlite'
 
 con = sqlite3.connect(sqlite_file)
 
-# The code below can serve as a template for all the rest of your queries. It is just missing the
-# SQL code. Put your SQL query in between the triple quotation marks to create the query. The records will be stored in 'results', which is a polars data frame
-
 q = """
-  SELECT playerID, 
-         yearID, 
-         (CAST(H AS REAL) / AB) * 100 AS `BA`
-  FROM battingpost
-  WHERE AB >= 1
-  ORDER BY BA DESC
+  SELECT playerID,
+         yearID,
+         (CAST(SUM(H) AS REAL) / SUM(AB)) * 100 AS BA
+  FROM batting
+  GROUP BY playerID, yearID
+  HAVING SUM(AB) >= 1
+  ORDER BY BA DESC, playerID ASC
   LIMIT 5;
     """
 results = pl.read_database(q, con)
@@ -85,7 +83,7 @@ results
 
 __Use the same query as above, but only include players with at least 10 at bats that year. Print the top 5 results.__  
 
-Then including only players with at least 10 at bats that year, the highest batting average was in 1990 with a 75% batting average fom hatchibi01. The other top 5 players are also listed in the table below.
+When only showing players with atleast 10 at-bats, "nymanny01" ranked first with a batting average of 64.3% in b1974. The top five other players are also shown in the table below.
 
 ```{python}
 import polars as pl
@@ -99,16 +97,14 @@ sqlite_file = 'lahmansbaseballdb.sqlite'
 
 con = sqlite3.connect(sqlite_file)
 
-# The code below can serve as a template for all the rest of your queries. It is just missing the
-# SQL code. Put your SQL query in between the triple quotation marks to create the query. The records will be stored in 'results', which is a polars data frame
-
 q = """
-  SELECT playerID, 
-         yearID, 
-         (CAST(H AS REAL) / AB) * 100 AS `BA`
-  FROM battingpost
-  WHERE AB >= 10
-  ORDER BY BA DESC
+  SELECT playerID,
+         yearID,
+         (CAST(SUM(H) AS REAL) / SUM(AB)) * 100 AS BA
+  FROM batting
+  GROUP BY playerID, yearID
+  HAVING SUM(AB) >= 10
+  ORDER BY BA DESC, playerID ASC
   LIMIT 5;
     """
 results = pl.read_database(q, con)
@@ -120,7 +116,7 @@ results
 
 __Now modify the SQL query to calculate the batting average for players over their entire careers (all years combined). Only include players with at least 100 at bats over their entire career, and print the top 5 results.__
 
-The person with the highest batting average over their entire career was molitpa01 with a batting average of 36.75%. The rest of the top 5 are also listed in the table.
+Among players with at least 100 career at-bats, "cobbty01" ranked first with a batting average of 36.63%. "barnero01" ranked second at a 35.97% batting average. And thirdly, "hornsro01" had a batting average of 35.85%.
 
 ```{python}
 import polars as pl
@@ -134,16 +130,13 @@ sqlite_file = 'lahmansbaseballdb.sqlite'
 
 con = sqlite3.connect(sqlite_file)
 
-# The code below can serve as a template for all the rest of your queries. It is just missing the
-# SQL code. Put your SQL query in between the triple quotation marks to create the query. The records will be stored in 'results', which is a polars data frame
-
 q = """
   SELECT playerID,
          (CAST(SUM(H) AS REAL) / SUM(AB)) * 100 AS BA
-  FROM battingpost
-  GROUP BY playerID\
+  FROM batting
+  GROUP BY playerID
   HAVING SUM(AB) >= 100
-  ORDER BY BA DESC
+  ORDER BY BA DESC, playerID ASC
   LIMIT 5;
     """
 results = pl.read_database(q, con)
