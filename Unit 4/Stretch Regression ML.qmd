@@ -46,13 +46,13 @@ dwellings_ml = pl.read_csv("dwellings_ml.csv")
 
 1. __Join the `dwellings_neighborhoods_ml.csv` data to the `dwelling_ml.csv` on the `parcel` column to create a new dataset. Duplicate the code for the model you recommended in the previous task above (Task 3 Question 2) and update it to use this data.__ Explain the difference and if this changes the model you recommend to the Client.
 
-I decided that out of the three classifier models from the previous assignment that the RandomForestClassifer was the all around best option and one that I would personally recomment to the client. I also started by using the same original six predictors.
+I compared the random forest classifier using the original six predictors with the same classifier using those six predictors plus 273 neighborhood predictors.
 
-Because the neighborhood file contains repeated identical records, so I removed those duplicates with a left join. That we we are still working with the right number of houses simply with additional options for predictors. I also wanted to make sure that the same home could not be a part of the testing _and_ training data.
+I removed identical neighborhood records before the left join on parcel. The join kept all 22,913 dwelling records. I split the data by parcel and used the same split for both models so each parcel stayed in either training or testing.
 
-Adding neighborhood information increased test accuracy from 89.47% to 95.28%. For homes built before 1980, precision increased from 92.9% to 96.2%, recall from 90% to 96.3%. 
+Adding neighborhood information increased test accuracy from 89.47% to 95.28%. For homes built before 1980, precision increased from 92.9% to 96.2%, and recall increased from 90.0% to 96.3%.
 
-The improvement shows that more information especailly about the location and neighborhood of a home helps to determine when it was built. I still recommend the RandomForestClassifier because it worked quickly and with high accuracy, precision, and recall even after adding on so much additional data to train with. A particularly slow model like SVC would get significatly worse to use for an example such as this since an SVC model is extremely slow as is.
+I still recommend the random forest classifier for predicting whether a home was built before 1980. I would use the version with neighborhood predictors because it scored higher on all three measures on the same test records.
 
 ```{python}
 # Include and execute your code here
@@ -161,7 +161,13 @@ RFC_importance_graph
 
 1. __Can you build a model that predicts the year a house was built?__ Note this is a regression ML model, not a clasifier. Report appropriate evaluation metrics you used to determine if the model is good.
 
-I used AI to help me to build a modelto predict the year that a home is built. It seems that generally it was able to closely guess for a decent number of the homes, which can be seen on the graph which compares the actual year that a home was built against the year that the model predicted that the home was built. While the model gets close, it is not accurate or precise enough when it comes to guessing the exact year that a home was built, however, it can get pretty close to ghe general time period when it comes to most homes especially in the 1950s and after the mid-1990s. While the model is good for estimation, it performs poorly in accurately predicting specific years given the current data.
+I used AI to help me build a model that predicts the year a home was built. The chart compares predicted and actual construction years on held-out records. Points closer to the dashed line have smaller prediction errors.
+
+The random forest's MAE was 9.135 years, so its predictions missed the actual construction year by about nine years on average.
+
+The RMSE was 17.612 years. RMSE gives larger errors more weight, and the gap between the MAE and RMSE shows that some predictions missed by considerably more than nine years. 
+
+The model's $R^2$ of 0.775 means it accounted for 77.5% of the variation in construction years on the test set. The training-mean baseline had an MAE of 31.512 years, an RMSE of 37.100 years, and an $R^2$ near zero. That improvement makes the model useful for estimating a home's general construction period. The remaining errors mainly means that the model is simply less useful for predicting exact years.
 
 ```{python}
  # Include and execute your code here

@@ -2216,6 +2216,86 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var head = document.getElementsByTagName("head")[0];
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.css";
+      head.appendChild(link);
+      
+      function renderMathElements() {
+        var mathElements = document.getElementsByClassName("math");
+        var macros = [];
+        for (var i = 0; i < mathElements.length; i++) {
+          var texText = mathElements[i].firstChild;
+          if (mathElements[i].tagName == "SPAN") {
+            if (window.katex) {
+              window.katex.render(texText.data, mathElements[i], {
+                displayMode: mathElements[i].classList.contains('display'),
+                throwOnError: false,
+                macros: macros,
+                fleqn: false
+              });
+            } else {
+              console.error("KaTeX has not been loaded correctly, as not found globally.");
+            }
+          }
+        }
+      }
+
+      var script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.js";
+      script.onload = renderMathElements;
+      
+      // Check for RequireJS and AMD detection as it conflicts with KaTeX loading.
+      if (typeof require === 'function' && typeof define === 'function' && define.amd) {
+        // Disable require.js AMD detection temporarily, as it conflicts with KaTeX loading using CommonJS
+        var disableAmdScript = document.createElement("script");
+        disableAmdScript.textContent = 'window._amd_backup = window.define.amd; window.define.amd = false;';
+        head.appendChild(disableAmdScript);
+        
+        // overwrite onload to restore Require.js AMD detection
+        script.onload = function() {
+          // Restore Require.js AMD detection
+          window.define.amd = window._amd_backup;
+          delete window._amd_backup;
+          renderMathElements();
+        };
+      }
+
+      head.appendChild(script);
+    });
+  </script>
+  
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -2260,7 +2340,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#question-2" id="toc-question-2">QUESTION 2</a></li>
   </ul>
 </nav>
-<div id="3c477e27" class="cell" data-execution_count="1">
+<div id="ccb92b7d" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -2273,7 +2353,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>LetsPlot.setup_html(isolated_frame<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="30b533d6" class="cell" data-execution_count="2">
+<div id="9cd5c928" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import your data here using polars and the URL</span></span>
@@ -2286,11 +2366,11 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <ol type="1">
 <li><strong>Join the <code>dwellings_neighborhoods_ml.csv</code> data to the <code>dwelling_ml.csv</code> on the <code>parcel</code> column to create a new dataset. Duplicate the code for the model you recommended in the previous task above (Task 3 Question 2) and update it to use this data.</strong> Explain the difference and if this changes the model you recommend to the Client.</li>
 </ol>
-<p>I decided that out of the three classifier models from the previous assignment that the RandomForestClassifer was the all around best option and one that I would personally recomment to the client. I also started by using the same original six predictors.</p>
-<p>Because the neighborhood file contains repeated identical records, so I removed those duplicates with a left join. That we we are still working with the right number of houses simply with additional options for predictors. I also wanted to make sure that the same home could not be a part of the testing <em>and</em> training data.</p>
-<p>Adding neighborhood information increased test accuracy from 89.47% to 95.28%. For homes built before 1980, precision increased from 92.9% to 96.2%, recall from 90% to 96.3%.</p>
-<p>The improvement shows that more information especailly about the location and neighborhood of a home helps to determine when it was built. I still recommend the RandomForestClassifier because it worked quickly and with high accuracy, precision, and recall even after adding on so much additional data to train with. A particularly slow model like SVC would get significatly worse to use for an example such as this since an SVC model is extremely slow as is.</p>
-<div id="9cc7f1c0" class="cell" data-execution_count="3">
+<p>I compared the random forest classifier using the original six predictors with the same classifier using those six predictors plus 273 neighborhood predictors.</p>
+<p>I removed identical neighborhood records before the left join on parcel. The join kept all 22,913 dwelling records. I split the data by parcel and used the same split for both models so each parcel stayed in either training or testing.</p>
+<p>Adding neighborhood information increased test accuracy from 89.47% to 95.28%. For homes built before 1980, precision increased from 92.9% to 96.2%, and recall increased from 90.0% to 96.3%.</p>
+<p>I still recommend the random forest classifier for predicting whether a home was built before 1980. I would use the version with neighborhood predictors because it scored higher on all three measures on the same test records.</p>
+<div id="9d9a5e00" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Include and execute your code here</span></span>
@@ -2440,7 +2520,7 @@ shape: (2, 5)
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="WSE1LC"></div>
+          <div id="G8CBiq"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2465,7 +2545,7 @@ shape: (2, 5)
        };
    }
    
-   const containerDiv = document.getElementById("WSE1LC");
+   const containerDiv = document.getElementById("G8CBiq");
    let fig = null;
    
    function renderPlot() {
@@ -2571,8 +2651,11 @@ shape: (2, 5)
 <ol type="1">
 <li><strong>Can you build a model that predicts the year a house was built?</strong> Note this is a regression ML model, not a clasifier. Report appropriate evaluation metrics you used to determine if the model is good.</li>
 </ol>
-<p>I used AI to help me to build a modelto predict the year that a home is built. It seems that generally it was able to closely guess for a decent number of the homes, which can be seen on the graph which compares the actual year that a home was built against the year that the model predicted that the home was built. While the model gets close, it is not accurate or precise enough when it comes to guessing the exact year that a home was built, however, it can get pretty close to ghe general time period when it comes to most homes especially in the 1950s and after the mid-1990s. While the model is good for estimation, it performs poorly in accurately predicting specific years given the current data.</p>
-<div id="9bd6bc7d" class="cell" data-execution_count="4">
+<p>I used AI to help me build a model that predicts the year a home was built. The chart compares predicted and actual construction years on held-out records. Points closer to the dashed line have smaller prediction errors.</p>
+<p>The random forest’s MAE was 9.135 years, so its predictions missed the actual construction year by about nine years on average.</p>
+<p>The RMSE was 17.612 years. RMSE gives larger errors more weight, and the gap between the MAE and RMSE shows that some predictions missed by considerably more than nine years.</p>
+<p>The model’s <span class="math inline">R^2</span> of 0.775 means it accounted for 77.5% of the variation in construction years on the test set. The training-mean baseline had an MAE of 31.512 years, an RMSE of 37.100 years, and an <span class="math inline">R^2</span> near zero. That improvement makes the model useful for estimating a home’s general construction period. The remaining errors mainly means that the model is simply less useful for predicting exact years.</p>
+<div id="74fbd1c3" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a> <span class="co"># Include and execute your code here</span></span>
@@ -2673,7 +2756,7 @@ shape: (2, 4)
 //# sourceMappingURL=lets-plot.js.map</script>
    
    
-          <div id="soqdFD"></div>
+          <div id="X5xvdd"></div>
    <script type="text/javascript" data-lets-plot-script="plot">
    
    (function() {
@@ -2698,7 +2781,7 @@ shape: (2, 4)
        };
    }
    
-   const containerDiv = document.getElementById("soqdFD");
+   const containerDiv = document.getElementById("X5xvdd");
    let fig = null;
    
    function renderPlot() {
